@@ -4,6 +4,10 @@ A cross-platform, safety-first disk cleanup skill for **Google Antigravity** and
 
 Instead of blind one-click deletion, `kl-safe-disk-cleanup` runs a read-only audit first, separates local bytes from cloud placeholders (OneDrive, iCloud Drive, Dropbox), confirms your protected folders before touching anything, verifies exact `SHA256` duplicates while always keeping a canonical copy, quarantines files with a JSON rollback manifest, and offers resumable hash-verified offloading for large archives.
 
+## Disclaimer - Use at Your Own Risk
+
+Use this skill and its scripts strictly at your own risk, without warranty of any kind. Before moving, quarantining, offloading, modifying, or deleting any files or system settings, you are solely responsible for reviewing every command, inspecting dry-run output, and maintaining independent backups of irreplaceable data.
+
 ## Key Features
 
 - **User's language automatically:** instructions and scripts are in English, while the agent asks confirmation questions and writes reports in whatever language you use.
@@ -62,4 +66,4 @@ skills/kl-safe-disk-cleanup/
 
 ## License
 
-MIT License - Copyright (c) 2026 Kristjan Lapuh
+MIT License - Copyright (c) 2026 Kristjan Lapuh. Provided strictly as-is and for use at your own risk; see the repository [LICENSE](../../LICENSE).

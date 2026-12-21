@@ -16,6 +16,10 @@ A self-contained, cross-platform workflow for freeing disk space safely, piece b
 
 **Always respond, ask confirmation questions, and write summaries and reports in the user's language.** For example, when the user writes in Slovenian, ask boundary questions and report freed space in Slovenian; when asked in English, respond in English.
 
+## Disclaimer (Use at Your Own Risk)
+
+All disk auditing, cleaning, quarantine, deletion, offloading, and system-level hints in this skill are provided strictly for use at the user's own risk, without warranty of any kind. The author accepts no liability for data loss, file corruption, downtime, or unintended system changes. Always keep independent backups of irreplaceable files before modifying or removing anything.
+
 ## Non-Negotiable Safety Invariants
 
 1. **Read-only audit before any action:** never delete, move, or uninstall anything during initial analysis.
@@ -25,6 +29,7 @@ A self-contained, cross-platform workflow for freeing disk space safely, piece b
 5. **Reversible quarantine before permanent deletion:** default to `--mode quarantine` (which writes a JSON `manifest.json` supporting `--restore`) or `--mode trash`. Only use `--mode permanent --execute --confirm-permanent` when the user explicitly requests permanent deletion of already-reviewed items.
 6. **Mandatory confirmation between phases:** stop and ask for explicit approval before executing each risk tier.
 7. **Post-cleanup verification:** run `safe_clean.py --verify-protected` after cleanup phases and report before/after free space plus rollback instructions.
+8. **Explicit risk reminder:** before running the first `--execute` operation in a session, explicitly remind the user (in the user's language) that all disk modifications run strictly at their own risk and that maintaining independent backups of irreplaceable data remains their responsibility.
 
 ## Workflow (6 Phases)
 

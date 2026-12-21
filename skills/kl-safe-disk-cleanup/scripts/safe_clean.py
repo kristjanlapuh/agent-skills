@@ -285,7 +285,10 @@ def do_restore(manifest_path_str: str, execute: bool, force_overwrite: bool) -> 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Safe piece-by-piece cleaner with dry-run default and rollback manifests."
+        description=(
+            "Safe piece-by-piece cleaner with dry-run default and rollback manifests. "
+            "Notice: Use strictly at your own risk; keep independent backups of irreplaceable files."
+        )
     )
     parser.add_argument("--targets", nargs="*", default=[], help="Target files or folders.")
     parser.add_argument("--targets-file", default="", help="UTF-8 file with one target path per line.")
@@ -376,6 +379,9 @@ def main(argv: list[str] | None = None) -> int:
     print(
         f"# Safe Clean {'Execution' if args.execute else 'Dry-Run Preview'} "
         f"(mode: `{args.mode}`)"
+    )
+    print(
+        "Notice: Use strictly at your own risk. Always maintain independent backups of irreplaceable files."
     )
     print(
         f"- **Volume before:** {before_vol['free_human']} free ({before_vol['used_pct']}% used)"

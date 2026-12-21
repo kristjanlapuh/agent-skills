@@ -136,7 +136,10 @@ def write_checksums_file(dest_root: Path, entries: list[dict]) -> Path:
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Resumable SHA256-verified archive offload tool (dry-run by default)."
+        description=(
+            "Resumable SHA256-verified archive offload tool (dry-run by default). "
+            "Notice: Use strictly at your own risk; keep independent backups of irreplaceable files."
+        )
     )
     parser.add_argument(
         "--sources",
@@ -181,6 +184,9 @@ def main(argv: list[str] | None = None) -> int:
 
     print(
         f"# Safe Offload {'Execution' if args.execute else 'Dry-Run Preview'}"
+    )
+    print(
+        "Notice: Use strictly at your own risk. Always maintain independent backups of irreplaceable files."
     )
     print(f"- **Destination:** `{dest_root}` ({dest_vol['free_human']} free)")
     print(f"- **Files discovered:** {len(items)} ({format_bytes(total_bytes)})")

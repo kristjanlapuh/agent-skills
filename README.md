@@ -32,6 +32,10 @@ git clone https://github.com/kristjanlapuh/agent-skills.git
 - Self-contained: keep all helper scripts inside the skill folder with no hardcoded user paths
 - License: MIT
 
+## Disclaimer - Use at Your Own Risk
+
+Every skill, instruction file, template, and script in this repository is provided strictly for use at your own risk, without warranty of any kind. You are solely responsible for reviewing every proposed action, inspecting dry-run previews, and maintaining independent backups of irreplaceable data before modifying, moving, offloading, or deleting files or system settings.
+
 ## License
 
-MIT License - Copyright (c) 2026 Kristjan Lapuh
+MIT License - Copyright (c) 2026 Kristjan Lapuh (see [LICENSE](./LICENSE)).
