@@ -1,0 +1,36 @@
+# agent-skills
+
+A curated monorepo of reusable, local-first AI agent skills built for **Google Antigravity** and compatible tools that support `SKILL.md`.
+
+Every skill lives under `skills/kl-<name>/` and follows two rules:
+
+- **100% English under the hood, user's language on output:** instructions, templates, and scripts are written in English, while agents are instructed to respond, name sessions, and write summaries in whatever language you use.
+- **Minimal dependencies and local control:** standard library tools wherever possible, no vendor lock-in, and no hidden cloud backends.
+
+## Skills
+
+| Skill | What it does | Guide |
+|---|---|---|
+| `kl-live-web-research` | Persistent, verifiable local web research workspace per session: query logs, deduplicated sources, clean `raw/` Markdown snapshots, preserved summaries, and a single master `INDEX.md` | [README](./skills/kl-live-web-research/README.md) |
+
+## Installing a Skill
+
+1. **Recommended (one-prompt install):** open a skill's `README.md` from the table above and paste its install prompt into your agent.
+2. **Manual install:** clone this repository and copy the desired `skills/kl-<name>/` folder into your global skills directory:
+   - **Windows:** `%USERPROFILE%\.gemini\config\skills\kl-<name>\`
+   - **macOS / Linux:** `~/.gemini/config/skills/kl-<name>/`
+
+```bash
+git clone https://github.com/kristjanlapuh/agent-skills.git
+```
+
+## Contributing & Conventions
+
+- Skill folder: `skills/kl-<name>/`
+- Frontmatter: `name: kl-<name>` in `SKILL.md`
+- Self-contained: keep all helper scripts inside the skill folder with no hardcoded user paths
+- License: MIT
+
+## License
+
+MIT License - Copyright (c) 2026 Kristjan Lapuh
