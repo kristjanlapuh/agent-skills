@@ -12,6 +12,7 @@ Every skill lives under `skills/kl-<name>/` and follows two rules:
 | Skill | What it does | Guide |
 |---|---|---|
 | `kl-live-web-research` | Persistent, verifiable local web research workspace per session: query logs, deduplicated sources, clean `raw/` Markdown snapshots, preserved summaries, and a single master `INDEX.md` | [README](./skills/kl-live-web-research/README.md) |
+| `kl-safe-disk-cleanup` | Cross-platform, safety-first disk cleanup workflow: read-only audit, cloud placeholder protection, `SHA256` duplicate scanner, reversible quarantine with rollback manifests, and verified archive offloading | [README](./skills/kl-safe-disk-cleanup/README.md) |
 
 ## Installing a Skill
 
