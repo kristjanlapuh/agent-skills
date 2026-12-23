@@ -88,7 +88,7 @@ Use `--format json` when chaining programmatic checks. If a target returns `HTTP
 
 ### Step 3 - Live Google Search Console Data (Optional Separate Layer)
 
-`kl-seo-geo` works fully standalone without Google login, tokens, or API keys. **If** the user has separately configured Google Search Console MCP (`https://searchconsole.googleapis.com/mcp`) in their AI client, run the five analytical checks in **Section 5B** (including `GENERATIVE_AI`) before drafting recommendations so priorities reflect observed clicks, CTR, and generative impressions.
+`kl-seo-geo` works fully standalone without Google login, tokens, or API keys. **If** the user has separately configured Google Search Console MCP (`https://searchconsole.googleapis.com/mcp`) in their AI client, run the six analytical checks in **Section 5B** (including `GENERATIVE_AI`) before drafting recommendations so priorities reflect observed clicks, CTR, and generative impressions.
 
 ### Step 4 - Structured Report Format
 
@@ -206,7 +206,7 @@ Run `python "<skill-dir>/scripts/inspect_url.py" --check-gsc-mcp --format markdo
 - **`sites_list`** - lists verified Search Console properties accessible to the authenticated identity.
 - **`query`** - accepts `scope` (`SCOPE_UNSPECIFIED`, `OVERALL`, `GENERATIVE_AI`), `dimensions` (`DATE`, `QUERY`, `PAGE`, `COUNTRY`, `DEVICE`, `SEARCH_APPEARANCE`, `HOUR` with `dataState: "HOURLY_ALL"`, `BRANDED_CLASSIFICATION`), and `type` (`WEB`, `IMAGE`, `VIDEO`, `NEWS`, `DISCOVER`, `GOOGLE_NEWS`, `WEB_MULTIMODAL`).
 
-#### Five Analytical Checks Using `query`
+#### Six Analytical Checks Using `query`
 
 When Search Console MCP is connected, scale volume thresholds to the site's actual traffic instead of relying on fixed cutoffs:
 
@@ -215,6 +215,7 @@ When Search Console MCP is connected, scale volume thresholds to the site's actu
 3. **Near-page-one ranking candidates:** filter recent search data for queries landing just outside the top spots (roughly positions 4 through 15) with meaningful impression volume relative to site traffic. Prioritize pages where moving up a few positions yields the largest realistic click gain.
 4. **Multi-URL query overlap (cannibalization):** identify queries where more than one URL on the same host splits impressions repeatedly over a 1-3 month window, noting whether Google alternates which URL ranks first so you can clarify intent or consolidate pages.
 5. **`GENERATIVE_AI` page trends and unclicked visibility (available from May 18, 2026 onward):** pull `PAGE` + `DATE` series under `scope: "GENERATIVE_AI"` over the last quarter to spot rising versus falling URLs, and flag pages accumulating significant generative impressions with no clicks (sources cited in background summaries that may benefit from clearer calls to action or stronger differentiation).
+6. **Long-tail natural-language questions (8+ words):** run `query` with `scope: "OVERALL"`, `dimensions: ["QUERY", "PAGE"]` over a 28-90 day window, and a regex filter on `QUERY` (`^(\S+\s+){7,}\S+`) to isolate natural-language questions of eight or more words. Strip out synthetic noise from rank trackers and monitoring tools (repeating templates that swap names or cities, robotic comparison prompts, or zero-click queries with uniform daily impressions). Match the remaining real questions by `PAGE` against URLs appearing under `GENERATIVE_AI` (where Google disallows `QUERY` grouping) to surface the actual questions people ask on topics earning AI impressions.
 
 #### Verified Constraints of This MCP Server
 
