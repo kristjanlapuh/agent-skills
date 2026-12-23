@@ -14,7 +14,7 @@ A self-contained, cross-platform workflow for freeing disk space safely, piece b
 
 ## Language Rule
 
-**Always respond, ask confirmation questions, and write summaries and reports in the user's language.** For example, when the user writes in Slovenian, ask boundary questions and report freed space in Slovenian; when asked in English, respond in English.
+**Always respond, ask confirmation questions, and write summaries and reports in the user's language.** For example, when the user writes in English, respond in English; when asked in Spanish, German, Japanese, or any other language, ask confirmation questions and write summaries and reports in that language.
 
 ## Disclaimer (Use at Your Own Risk)
 

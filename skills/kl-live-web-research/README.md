@@ -4,6 +4,10 @@ Replace ephemeral AI web chats with a persistent, verifiable local research work
 
 Every research question gets its own local folder with dated query logs, deduplicated sources, clean Markdown snapshots of primary pages (`raw/`), a preserved summary (`summary.md` -> `README.md`), and a single master `sessions/INDEX.md`.
 
+## Disclaimer - Use at Your Own Risk
+
+Use this skill, its templates, and its scripts strictly at your own risk, without warranty of any kind. Always verify time-sensitive facts, pricing, legal terms, and technical specifications against primary sources before relying on them.
+
 ## Key Features
 
 - **User's language automatically:** skill files and scripts are in English, while the agent responds, names sessions, and writes summaries and log notes in your language.
@@ -57,4 +61,4 @@ skills/kl-live-web-research/
 
 ## License
 
-MIT License - Copyright (c) 2026 Kristjan Lapuh
+MIT License - Copyright (c) 2026 Kristjan Lapuh. Provided strictly as-is and for use at your own risk; see the repository [LICENSE](../../LICENSE).

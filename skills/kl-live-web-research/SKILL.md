@@ -15,7 +15,11 @@ All helper scripts live inside `scripts/` in this skill folder and rely only on 
 
 ## Language Rule
 
-**Always respond, name sessions, and write summaries and log notes in the user's language.** For example, when the user asks a question in Slovenian, write the answer, session title, findings, and summary in Slovenian; when asked in English, write in English.
+**Always respond, name sessions, and write summaries and log notes in the user's language.** For example, when the user asks a question in English, reply in English; when asked in Spanish, German, Japanese, or any other language, write the answer, session title, findings, and summary in that language.
+
+## Disclaimer (Use at Your Own Risk)
+
+All research workflows, templates, and helper scripts in this skill are provided strictly for use at your own risk under the MIT license, without warranty of any kind. Always verify time-sensitive facts, pricing, legal terms, and technical specifications against primary sources before acting on them.
 
 ## Workflow (5 Steps)
 

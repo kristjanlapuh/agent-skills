@@ -1,26 +1,24 @@
 # kl-seo-geo
 
-A framework-agnostic technical SEO, GEO (Generative Engine Optimization), and Agentic UX audit skill for **Google Antigravity** and compatible agents supporting `SKILL.md` (Claude Code, Codex, Cursor, Gemini CLI) and Python `3.10+`.
+A framework-agnostic technical SEO, GEO (Generative Engine Optimization), and Agentic UX audit skill for **Google Antigravity** and compatible agents supporting `SKILL.md` (Claude Code, Codex, Cursor, Gemini CLI) with Python `3.10+`.
 
-Grounded in Google's December 2026 generative search guidance (RAG / grounding, query fan-out, and corroboration), `kl-seo-geo` focuses on real crawlability, six common technical blind spots, clean Schema.org JSON-LD, international `hreflang`, IndexNow CI/CD, regression baselines, and live Google data (PageSpeed Insights v5 and optional Search Console MCP).
+Grounded in Google's December 2026 generative search guidance, `kl-seo-geo` focuses on crawlability, six common technical blind spots, Schema.org JSON-LD, international `hreflang`, IndexNow CI/CD, regression baselines, and optional direct Google data (PageSpeed Insights v5 and Search Console MCP).
 
-## Why `kl-seo-geo`? Local-First, Zero Vendor Lock-In
+## Design Principles
 
-Many open-source SEO/GEO toolkits bundle 100-300+ scripts, Playwright browsers, CRM templates, paid SaaS connectors (Ahrefs, Semrush, DataForSEO, Firecrawl), or invented `0-100` "citability scores" that disagree with Google's own guidance.
-
-`kl-seo-geo` intentionally stays minimal: **local-only Python `3.10+` standard library, your own AI agent, and direct Google data** (after all, Google is still the S in SEO). Everything fits in 5 readable files with zero external packages and zero vendor lock-in.
+`kl-seo-geo` stays small and self-contained: five readable files using only the Python `3.10+` standard library, with no external packages and no required third-party SaaS accounts. Everything under the hood is written in international English, while the agent responds, names handoff files, and writes audit reports in whatever language you use. Optional Google integrations (PageSpeed Insights v5 and Search Console MCP) connect directly to Google endpoints without an intermediary service.
 
 ## Disclaimer - Use at Your Own Risk
 
-Use this skill, its templates, and `scripts/inspect_url.py` strictly at your own risk, without warranty of any kind. Always review proposed redirects, `robots.txt` edits, structured data changes, WAF rules, and CI/CD steps before applying them to a production site.
+Use this skill, its templates, and `scripts/inspect_url.py` strictly at your own risk, without warranty of any kind. Review proposed redirects, `robots.txt` edits, structured data changes, WAF rules, and CI/CD steps before applying them to a production site.
 
 ## Key Features
 
-- **User's language automatically:** instructions, templates, and scripts are written in international English, while the agent responds, names handoff files, and writes audit reports in whatever language you use.
+- **User's language automatically:** instructions, templates, and scripts are written in international English; the agent responds, names handoff files, and writes audit reports in your language.
 - **Zero external dependencies:** `scripts/inspect_url.py` uses only the Python `3.10+` standard library (`gzip`, `xml.etree.ElementTree`, `html.parser`, `urllib`).
-- **Modular, context-light layout:** core audit logic lives in `SKILL.md`, while full JSON-LD templates and CI/CD/WAF snippets sit in `references/` and are loaded only on demand.
-- **Six critical blind spots:** catches `data-nosnippet` / statutory footer snippet leaks, uncanonicalized `www`/apex hosts, conflicting HTTP `Link: hreflang` headers, duplicate title suffixes / inherited root canonicals, leftover framework starter favicons, and missing `WebSite` / incomplete `Article` JSON-LD.
-- **Rich single-pass & multi-page checks:** inspects `H1`-`H3`, missing image `alt`, `viewport`, active `noindex`, HTML size, `gzip` compression, `HSTS`, optional `--sitemap-sample N`, pre/post-deploy `--save-baseline` / `--diff-baseline`, optional Google PageSpeed Insights v5 (`--pagespeed`), and strictly opt-in rate-limited `--check-links`.
+- **Context-light layout:** core audit logic sits in `SKILL.md`, while full JSON-LD templates and CI/CD/WAF snippets live in `references/` and are loaded only when needed.
+- **Six technical blind spots:** catches `data-nosnippet` / statutory footer snippet leaks, uncanonicalized `www`/apex hosts, conflicting HTTP `Link: hreflang` headers, duplicate title suffixes / inherited root canonicals, leftover framework starter favicons, and missing `WebSite` / incomplete `Article` JSON-LD.
+- **Single-pass and multi-page checks:** inspects `H1`-`H3`, missing image `alt`, `viewport`, active `noindex`, HTML size, `gzip` compression, `HSTS`, optional `--sitemap-sample N`, pre/post-deploy `--save-baseline` / `--diff-baseline`, optional Google PageSpeed Insights v5 (`--pagespeed`), and strictly opt-in rate-limited `--check-links`.
 - **Global by design:** uses ISO 4217 currencies (`USD`, `EUR`, `GBP`, `AUD`, `CAD`, `JPY`), both plain language and language-region `hreflang` pairs (`en-US`, `en-GB`, `de-DE`, `de-AT`, `de-CH`, `es-ES`, `es-MX`), and global entity directories (Google Business Profile, Apple Business Connect, Bing Places, Yelp/BBB, G2/Capterra/Trustpilot, Clutch/Sortlist).
 
 ## Audit Coverage
@@ -78,21 +76,21 @@ python "<SKILLS_DIR>/kl-seo-geo/scripts/inspect_url.py" "https://example.com" --
 python "<SKILLS_DIR>/kl-seo-geo/scripts/inspect_url.py" --check-gsc-mcp --format markdown
 ```
 
-> **WAF note on `--check-links` and `--sitemap-sample`:** both flags enforce a polite delay (`--delay`, default `1.2s`, minimum `0.5s`) and immediately abort remaining checks if the site returns `HTTP 403` or `429` so they do not overwhelm your server or trip WAF rules.
+> **WAF note on `--check-links` and `--sitemap-sample`:** both flags enforce a polite delay (`--delay`, default `1.2s`, minimum `0.5s`) and abort remaining checks immediately if the site returns `HTTP 403` or `429` so they do not overwhelm your server or trip WAF rules.
 
 ## Optional: Connect Google Search Console MCP (Separate OAuth Layer)
 
-**Read this first:** installing `kl-seo-geo` does **not** connect your Google account, does **not** include any credentials, and does **not** require Google Auth. The skill works 100% standalone using local codebase checks and `scripts/inspect_url.py`.
+**Read this first:** installing `kl-seo-geo` does **not** connect your Google account, does **not** include any credentials, and does **not** require Google Auth. The skill runs fully standalone using local codebase checks and `scripts/inspect_url.py`.
 
-If you want your AI agent to pull live clicks, CTR, and `GENERATIVE_AI` (AI Overviews / AI Mode) data from Google Search Console, configure Google's remote MCP server separately inside your AI client:
+If you want your AI agent to read clicks, CTR, and `GENERATIVE_AI` (AI Overviews / AI Mode) data from Google Search Console, configure Google's remote MCP server separately inside your AI client:
 
-> **Volatility notice (Last verified: 2026-12-23):** `https://searchconsole.googleapis.com/mcp` is an official but currently **undocumented** Google endpoint (discovered Dec 22, 2026) with no SLA or stability guarantee. Run `python "<SKILLS_DIR>/kl-seo-geo/scripts/inspect_url.py" --check-gsc-mcp --format markdown` anytime (zero credentials needed) to confirm `initialize`, `tools/list`, and `scope: "GENERATIVE_AI"` still respond, and keep critical automated pipelines on the stable documented Google Search Console REST API.
+> **Volatility notice (Last verified: 2026-12-23):** `https://searchconsole.googleapis.com/mcp` is an official but currently **undocumented** Google endpoint (first reported publicly on Dec 22, 2026) with no SLA or stability guarantee. Run `python "<SKILLS_DIR>/kl-seo-geo/scripts/inspect_url.py" --check-gsc-mcp --format markdown` anytime (zero credentials needed) to confirm `initialize`, `tools/list`, and `scope: "GENERATIVE_AI"` still respond, and keep critical automated pipelines on the documented Google Search Console REST API.
 
-Verified live parameters exposed by `query` (`protocolVersion: "2025-03-26"`): `scope` (`OVERALL`, `GENERATIVE_AI`), `BRANDED_CLASSIFICATION`, `HOUR` (with `dataState: "HOURLY_ALL"`), and `WEB_MULTIMODAL`. Note that grouping `GENERATIVE_AI` by `QUERY` returns `"Request for scope GENERATIVE_AI cannot be grouped by QUERY"`, and `position` is omitted from `GENERATIVE_AI` rows.
+Verified live parameters exposed by `query` (`protocolVersion: "2025-03-26"`): `scope` (`OVERALL`, `GENERATIVE_AI`), `BRANDED_CLASSIFICATION`, `HOUR` (with `dataState: "HOURLY_ALL"`), and `WEB_MULTIMODAL`. Grouping `GENERATIVE_AI` by `QUERY` returns `"Request for scope GENERATIVE_AI cannot be grouped by QUERY"`, and `position` is omitted from `GENERATIVE_AI` rows.
 
 1. In [Google Cloud Console](https://console.cloud.google.com/), create or select a project and enable **Google Search Console API** (`searchconsole.googleapis.com`).
-2. **Option A - User OAuth:** under **Google Auth Platform** (OAuth consent screen), choose **External** and click **Publish app (Production)** (leaving it in *Testing* expires refresh tokens every **7 days**; Google Cloud requires a homepage URL and privacy policy URL on the **Branding** page before enabling *Publish app*, so for a quick first test simply add your email under **Test users**). Create a **`Desktop app`** client (local/CLI MCP clients) or **`Web application`** client (hosted web connectors), point your MCP client at `https://searchconsole.googleapis.com/mcp` with scope `https://www.googleapis.com/auth/webmasters.readonly`, and click **Advanced -> Continue** on first login.
-3. **Option B - Service Account JWT Bearer (verified working live):** mint a short-lived Bearer token with `urn:ietf:params:oauth:grant-type:jwt-bearer` and scope `https://www.googleapis.com/auth/webmasters.readonly`, add the Service Account as a read-only user in Search Console, and avoid browser logins and 7-day *Testing* expirations altogether.
+2. **Option A - User OAuth:** under **Google Auth Platform** (OAuth consent screen), choose **External** and click **Publish app (Production)** (leaving it in *Testing* expires refresh tokens every **7 days**; Google Cloud requires a homepage URL and privacy policy URL on the **Branding** page before enabling *Publish app*, so for a quick initial experiment simply add your email under **Test users**). Create a **`Desktop app`** client (local/CLI MCP clients) or **`Web application`** client (hosted web connectors), point your MCP client at `https://searchconsole.googleapis.com/mcp` with scope `https://www.googleapis.com/auth/webmasters.readonly`, and continue through **Advanced -> Continue** on first login.
+3. **Option B - Service Account JWT Bearer (verified working live):** mint a short-lived Bearer token with `urn:ietf:params:oauth:grant-type:jwt-bearer` and scope `https://www.googleapis.com/auth/webmasters.readonly`. You must hold the `Owner` role in Search Console for the target site or domain to add the Service Account as a read-only user; this avoids browser logins and 7-day *Testing* expirations.
 4. *Client compatibility caveat:* some MCP clients support custom OAuth for remote HTTP MCP servers directly, while others currently require a small local OAuth/JWT bridge to manage Bearer token refreshes.
 
 ## Directory Layout
