@@ -1,0 +1,113 @@
+# kl-seo-geo
+
+A framework-agnostic technical SEO, GEO (Generative Engine Optimization), and Agentic UX audit skill for **Google Antigravity** and compatible agents supporting `SKILL.md` (Claude Code, Codex, Cursor, Gemini CLI) and Python `3.10+`.
+
+Grounded in Google's December 2026 generative search guidance (RAG / grounding, query fan-out, and corroboration), `kl-seo-geo` focuses on real crawlability, six common technical blind spots, clean Schema.org JSON-LD, international `hreflang`, IndexNow CI/CD, regression baselines, and live Google data (PageSpeed Insights v5 and optional Search Console MCP).
+
+## Why `kl-seo-geo`? Local-First, Zero Vendor Lock-In
+
+Many open-source SEO/GEO toolkits bundle 100-300+ scripts, Playwright browsers, CRM templates, paid SaaS connectors (Ahrefs, Semrush, DataForSEO, Firecrawl), or invented `0-100` "citability scores" that disagree with Google's own guidance.
+
+`kl-seo-geo` intentionally stays minimal: **local-only Python `3.10+` standard library, your own AI agent, and direct Google data** (after all, Google is still the S in SEO). Everything fits in 5 readable files with zero external packages and zero vendor lock-in.
+
+## Disclaimer - Use at Your Own Risk
+
+Use this skill, its templates, and `scripts/inspect_url.py` strictly at your own risk, without warranty of any kind. Always review proposed redirects, `robots.txt` edits, structured data changes, WAF rules, and CI/CD steps before applying them to a production site.
+
+## Key Features
+
+- **User's language automatically:** instructions, templates, and scripts are written in international English, while the agent responds, names handoff files, and writes audit reports in whatever language you use.
+- **Zero external dependencies:** `scripts/inspect_url.py` uses only the Python `3.10+` standard library (`gzip`, `xml.etree.ElementTree`, `html.parser`, `urllib`).
+- **Modular, context-light layout:** core audit logic lives in `SKILL.md`, while full JSON-LD templates and CI/CD/WAF snippets sit in `references/` and are loaded only on demand.
+- **Six critical blind spots:** catches `data-nosnippet` / statutory footer snippet leaks, uncanonicalized `www`/apex hosts, conflicting HTTP `Link: hreflang` headers, duplicate title suffixes / inherited root canonicals, leftover framework starter favicons, and missing `WebSite` / incomplete `Article` JSON-LD.
+- **Rich single-pass & multi-page checks:** inspects `H1`-`H3`, missing image `alt`, `viewport`, active `noindex`, HTML size, `gzip` compression, `HSTS`, optional `--sitemap-sample N`, pre/post-deploy `--save-baseline` / `--diff-baseline`, optional Google PageSpeed Insights v5 (`--pagespeed`), and strictly opt-in rate-limited `--check-links`.
+- **Global by design:** uses ISO 4217 currencies (`USD`, `EUR`, `GBP`, `AUD`, `CAD`, `JPY`), both plain language and language-region `hreflang` pairs (`en-US`, `en-GB`, `de-DE`, `de-AT`, `de-CH`, `es-ES`, `es-MX`), and global entity directories (Google Business Profile, Apple Business Connect, Bing Places, Yelp/BBB, G2/Capterra/Trustpilot, Clutch/Sortlist).
+
+## Audit Coverage
+
+| Area | What gets checked |
+|---|---|
+| **Technical** | `www`/apex `301` redirect, HTTP `Link: hreflang` conflicts, `robots.txt` AI crawlers, `canonical`, `hreflang`, `HSTS`/`gzip`, `noindex`, starter favicons |
+| **Multi-Page & Drift** | Optional `--sitemap-sample` (broken URLs, duplicate titles/descriptions, inherited root canonicals) + `--save-baseline` / `--diff-baseline` regressions |
+| **Content & Meta** | `<title>` suffix duplication, brand name in `<meta name="description">`, `H1`-`H3`, missing `alt`, `viewport`, `data-nosnippet`, Open Graph (`1200x630`), E-E-A-T |
+| **Schema** | JSON-LD `@graph` (`WebSite` + entity), `LodgingBusiness`, `LocalBusiness`/`ProfessionalService`, `Product`/`Offer`, `Article`, `BreadcrumbList`, `FAQPage` |
+| **AI & Agentic UX** | Server-rendered HTML check, semantic controls, Accessibility Tree, optional `/llms.txt`, WebMCP readiness, CDN/WAF bot rules |
+| **Performance & Data** | Optional Google PageSpeed Insights v5 (`--pagespeed`), GSC REST API + optional GSC MCP (`GENERATIVE_AI`), Bing Webmaster Tools, IndexNow CI/CD, Brave Search |
+
+## Quick Install
+
+### One-Prompt Agent Install (Recommended)
+
+Open a new chat in Google Antigravity (or another `SKILL.md`-compatible agent) and paste:
+
+```text
+Install the kl-seo-geo skill from https://github.com/kristjanlapuh/agent-skills (subdirectory skills/kl-seo-geo):
+1. Verify that Python 3.10+ is installed (stop and tell me if not).
+2. Clone or download https://github.com/kristjanlapuh/agent-skills into a temporary folder and copy skills/kl-seo-geo/ (SKILL.md, README.md, references/, and scripts/) into my global skills directory (~/.gemini/config/skills/kl-seo-geo/ on macOS/Linux, or %USERPROFILE%\.gemini\config\skills\kl-seo-geo\ on Windows). Remove the temporary folder afterward.
+3. Run a read-only check: `python "<SKILLS_DIR>/kl-seo-geo/scripts/inspect_url.py" --help` to confirm everything loads cleanly.
+4. Confirm the installed path and show me how to run my first SEO/GEO audit.
+```
+
+### Manual Install
+
+1. Clone `https://github.com/kristjanlapuh/agent-skills`.
+2. Copy `skills/kl-seo-geo/` into your global skills directory:
+   - **Windows:** `%USERPROFILE%\.gemini\config\skills\kl-seo-geo\`
+   - **macOS / Linux:** `~/.gemini/config/skills/kl-seo-geo/`
+
+## Running `scripts/inspect_url.py`
+
+```bash
+# Default fast single-URL audit (zero extra API calls)
+python "<SKILLS_DIR>/kl-seo-geo/scripts/inspect_url.py" "https://example.com" --format markdown
+
+# Sample up to 10 pages from sitemap.xml (duplicate titles, broken URLs, inherited root canonicals)
+python "<SKILLS_DIR>/kl-seo-geo/scripts/inspect_url.py" "https://example.com" --sitemap-sample 10 --format markdown
+
+# Save a baseline before deploying, then diff after deploying
+python "<SKILLS_DIR>/kl-seo-geo/scripts/inspect_url.py" "https://example.com" --save-baseline baseline.json
+python "<SKILLS_DIR>/kl-seo-geo/scripts/inspect_url.py" "https://example.com" --diff-baseline baseline.json --format markdown
+
+# Query Google PageSpeed Insights v5 (documented API; set PAGESPEED_API_KEY env var if you hit shared quota 429)
+python "<SKILLS_DIR>/kl-seo-geo/scripts/inspect_url.py" "https://example.com" --pagespeed --format markdown
+
+# Opt-in internal link check (slow polite rate limiter: 1.2s default delay, min 0.5s, max 30 links, aborts on 403/429)
+python "<SKILLS_DIR>/kl-seo-geo/scripts/inspect_url.py" "https://example.com" --check-links --max-links 15 --delay 1.2 --format markdown
+
+# Zero-credential health check of Google's undocumented Search Console MCP endpoint
+python "<SKILLS_DIR>/kl-seo-geo/scripts/inspect_url.py" --check-gsc-mcp --format markdown
+```
+
+> **WAF note on `--check-links` and `--sitemap-sample`:** both flags enforce a polite delay (`--delay`, default `1.2s`, minimum `0.5s`) and immediately abort remaining checks if the site returns `HTTP 403` or `429` so they do not overwhelm your server or trip WAF rules.
+
+## Optional: Connect Google Search Console MCP (Separate OAuth Layer)
+
+**Read this first:** installing `kl-seo-geo` does **not** connect your Google account, does **not** include any credentials, and does **not** require Google Auth. The skill works 100% standalone using local codebase checks and `scripts/inspect_url.py`.
+
+If you want your AI agent to pull live clicks, CTR, and `GENERATIVE_AI` (AI Overviews / AI Mode) data from Google Search Console, configure Google's remote MCP server separately inside your AI client:
+
+> **Volatility notice (Last verified: 2026-12-23):** `https://searchconsole.googleapis.com/mcp` is an official but currently **undocumented** Google endpoint (discovered Dec 22, 2026) with no SLA or stability guarantee. Run `python "<SKILLS_DIR>/kl-seo-geo/scripts/inspect_url.py" --check-gsc-mcp --format markdown` anytime (zero credentials needed) to confirm `initialize`, `tools/list`, and `scope: "GENERATIVE_AI"` still respond, and keep critical automated pipelines on the stable documented Google Search Console REST API.
+
+Verified live parameters exposed by `query` (`protocolVersion: "2025-03-26"`): `scope` (`OVERALL`, `GENERATIVE_AI`), `BRANDED_CLASSIFICATION`, `HOUR` (with `dataState: "HOURLY_ALL"`), and `WEB_MULTIMODAL`. Note that grouping `GENERATIVE_AI` by `QUERY` returns `"Request for scope GENERATIVE_AI cannot be grouped by QUERY"`, and `position` is omitted from `GENERATIVE_AI` rows.
+
+1. In [Google Cloud Console](https://console.cloud.google.com/), create or select a project and enable **Google Search Console API** (`searchconsole.googleapis.com`).
+2. **Option A - User OAuth:** under **Google Auth Platform** (OAuth consent screen), choose **External** and click **Publish app (Production)** (leaving it in *Testing* expires refresh tokens every **7 days**; Google Cloud requires a homepage URL and privacy policy URL on the **Branding** page before enabling *Publish app*, so for a quick first test simply add your email under **Test users**). Create a **`Desktop app`** client (local/CLI MCP clients) or **`Web application`** client (hosted web connectors), point your MCP client at `https://searchconsole.googleapis.com/mcp` with scope `https://www.googleapis.com/auth/webmasters.readonly`, and click **Advanced -> Continue** on first login.
+3. **Option B - Service Account JWT Bearer (verified working live):** mint a short-lived Bearer token with `urn:ietf:params:oauth:grant-type:jwt-bearer` and scope `https://www.googleapis.com/auth/webmasters.readonly`, add the Service Account as a read-only user in Search Console, and avoid browser logins and 7-day *Testing* expirations altogether.
+4. *Client compatibility caveat:* some MCP clients support custom OAuth for remote HTTP MCP servers directly, while others currently require a small local OAuth/JWT bridge to manage Bearer token refreshes.
+
+## Directory Layout
+
+```text
+skills/kl-seo-geo/
+├── SKILL.md
+├── README.md
+├── references/
+│   ├── schema-templates.md
+│   └── indexing-and-ci.md
+└── scripts/
+    └── inspect_url.py
+```
+
+## License
+
+MIT License - Copyright (c) 2026 Kristjan Lapuh. Provided strictly as-is and for use at your own risk; see the repository [LICENSE](../../LICENSE).

@@ -13,6 +13,7 @@ Every skill lives under `skills/kl-<name>/` and follows two rules:
 |---|---|---|
 | `kl-live-web-research` | Persistent, verifiable local web research workspace per session: query logs, deduplicated sources, clean `raw/` Markdown snapshots, preserved summaries, and a single master `INDEX.md` | [README](./skills/kl-live-web-research/README.md) |
 | `kl-safe-disk-cleanup` | Cross-platform, safety-first disk cleanup workflow: read-only audit, cloud placeholder protection, `SHA256` duplicate scanner, reversible quarantine with rollback manifests, and verified archive offloading | [README](./skills/kl-safe-disk-cleanup/README.md) |
+| `kl-seo-geo` | Local-first, zero-dependency SEO, GEO, and Agentic UX audit playbook: Python URL inspector (sitemap sampling, baseline regression diff, optional PageSpeed v5 & slow link check), AI crawler rules, Schema.org JSON-LD, IndexNow CI/CD, and Google Search Console REST + optional MCP (`GENERATIVE_AI`) workflows | [README](./skills/kl-seo-geo/README.md) |
 
 ## Installing a Skill
 
