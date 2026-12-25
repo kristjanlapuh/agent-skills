@@ -118,6 +118,11 @@ skills/kl-seo-geo/
 - **Trimmed `SKILL.md` and frontmatter `description`:** reduced `SKILL.md` from 261 lines (26.1 KB) to 117 lines (10.2 KB, -61%) so every SEO audit loads only the core workflow, 6 blind spots, and `inspect_url.py` commands upfront. A shorter YAML `description` also lowers the standing token cost injected into every session where `kl-seo-geo` is installed.
 - **Why:** Better context engineering — agents stay sharper and cheaper per turn while still loading full GSC MCP, entity, and Agentic UX details whenever a task actually touches them.
 
+### 2026-12-23 - Added 6th GSC MCP check for 8+ word long-tail questions
+
+- **Added check #6 to the GSC MCP workflow** (now in `references/gsc-workflows.md`): queries `scope: "OVERALL"` by `["QUERY", "PAGE"]` over 28-90 days using the RE2 regex `^(\S+\s+){7,}\S+` to isolate natural-language questions of eight or more words, filters out synthetic rank-tracker/monitoring noise, and joins surviving questions by `PAGE` against URLs visible under `GENERATIVE_AI`.
+- **Why:** Google's Search Console MCP blocks `QUERY` grouping under `scope: "GENERATIVE_AI"`, so matching real long-tail questions by `PAGE` provides a practical proxy for the conversational prompts driving AI Overviews and AI Mode impressions.
+
 ## License
 
 MIT License - Copyright (c) 2026 Kristjan Lapuh. Provided strictly as-is and for use at your own risk; see the repository [LICENSE](../../LICENSE).
