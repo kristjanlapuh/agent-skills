@@ -6,7 +6,7 @@ Grounded in Google's December 2026 generative search guidance, `kl-seo-geo` focu
 
 ## Design Principles
 
-`kl-seo-geo` stays small and self-contained: five readable files using only the Python `3.10+` standard library, with no external packages and no required third-party SaaS accounts. Everything under the hood is written in international English, while the agent responds, names handoff files, and writes audit reports in whatever language you use. Optional Google integrations (PageSpeed Insights v5 and Search Console MCP) connect directly to Google endpoints without an intermediary service.
+`kl-seo-geo` stays small and self-contained: seven readable files using only the Python `3.10+` standard library, with no external packages and no required third-party SaaS accounts. Everything under the hood is written in international English, while the agent responds, names handoff files, and writes audit reports in whatever language you use. Optional Google integrations (PageSpeed Insights v5 and Search Console MCP) connect directly to Google endpoints without an intermediary service.
 
 ## Disclaimer - Use at Your Own Risk
 
@@ -16,7 +16,7 @@ Use this skill, its templates, and `scripts/inspect_url.py` strictly at your own
 
 - **User's language automatically:** instructions, templates, and scripts are written in international English; the agent responds, names handoff files, and writes audit reports in your language.
 - **Zero external dependencies:** `scripts/inspect_url.py` uses only the Python `3.10+` standard library (`gzip`, `xml.etree.ElementTree`, `html.parser`, `urllib`).
-- **Context-light layout:** core audit logic sits in `SKILL.md`, while full JSON-LD templates and CI/CD/WAF snippets live in `references/` and are loaded only when needed.
+- **Context-light layout:** core audit logic, six blind spots, and routing sit in a compact `SKILL.md` (117 lines), while full JSON-LD templates, CI/CD/WAF snippets, GSC REST/MCP guides, and off-site entity/Agentic UX checklists live in `references/` and are loaded only when needed.
 - **Six technical blind spots:** catches `data-nosnippet` / statutory footer snippet leaks, uncanonicalized `www`/apex hosts, conflicting HTTP `Link: hreflang` headers, duplicate title suffixes / inherited root canonicals, leftover framework starter favicons, and missing `WebSite` / incomplete `Article` JSON-LD.
 - **Single-pass and multi-page checks:** inspects `H1`-`H3`, missing image `alt`, `viewport`, active `noindex`, HTML size, `gzip` compression, `HSTS`, optional `--sitemap-sample N`, pre/post-deploy `--save-baseline` / `--diff-baseline`, optional Google PageSpeed Insights v5 (`--pagespeed`), and strictly opt-in rate-limited `--check-links`.
 - **Global by design:** uses ISO 4217 currencies (`USD`, `EUR`, `GBP`, `AUD`, `CAD`, `JPY`), both plain language and language-region `hreflang` pairs (`en-US`, `en-GB`, `de-DE`, `de-AT`, `de-CH`, `es-ES`, `es-MX`), and global entity directories (Google Business Profile, Apple Business Connect, Bing Places, Yelp/BBB, G2/Capterra/Trustpilot, Clutch/Sortlist).
@@ -86,7 +86,7 @@ If you want your AI agent to read clicks, CTR, and `GENERATIVE_AI` (AI Overviews
 
 > **Volatility notice (Last verified: 2026-12-23):** `https://searchconsole.googleapis.com/mcp` is an official but currently **undocumented** Google endpoint (first reported publicly on Dec 22, 2026) with no SLA or stability guarantee. Run `python "<SKILLS_DIR>/kl-seo-geo/scripts/inspect_url.py" --check-gsc-mcp --format markdown` anytime (zero credentials needed) to confirm `initialize`, `tools/list`, and `scope: "GENERATIVE_AI"` still respond, and keep critical automated pipelines on the documented Google Search Console REST API.
 
-Verified live parameters exposed by `query` (`protocolVersion: "2025-03-26"`): `scope` (`OVERALL`, `GENERATIVE_AI`), `BRANDED_CLASSIFICATION`, `HOUR` (with `dataState: "HOURLY_ALL"`), and `WEB_MULTIMODAL`. Grouping `GENERATIVE_AI` by `QUERY` returns `"Request for scope GENERATIVE_AI cannot be grouped by QUERY"`, and `position` is omitted from `GENERATIVE_AI` rows. `SKILL.md` includes six analytical checks over `query`, covering CTR/ranking triage, cannibalization, `GENERATIVE_AI` page trends, and 8+ word natural-language question discovery matched by `PAGE` against AI-visible URLs.
+Verified live parameters exposed by `query` (`protocolVersion: "2025-03-26"`): `scope` (`OVERALL`, `GENERATIVE_AI`), `BRANDED_CLASSIFICATION`, `HOUR` (with `dataState: "HOURLY_ALL"`), and `WEB_MULTIMODAL`. Grouping `GENERATIVE_AI` by `QUERY` returns `"Request for scope GENERATIVE_AI cannot be grouped by QUERY"`, and `position` is omitted from `GENERATIVE_AI` rows. Full setup instructions, constraints, and all six analytical checks (including CTR/ranking triage, cannibalization, `GENERATIVE_AI` page trends, and 8+ word natural-language question discovery matched by `PAGE` against AI-visible URLs) live in **`references/gsc-workflows.md`**.
 
 1. In [Google Cloud Console](https://console.cloud.google.com/), create or select a project and enable **Google Search Console API** (`searchconsole.googleapis.com`).
 2. **Option A - User OAuth:** under **Google Auth Platform** (OAuth consent screen), choose **External** and click **Publish app (Production)** (leaving it in *Testing* expires refresh tokens every **7 days**; Google Cloud requires a homepage URL and privacy policy URL on the **Branding** page before enabling *Publish app*, so for a quick initial experiment simply add your email under **Test users**). Create a **`Desktop app`** client (local/CLI MCP clients) or **`Web application`** client (hosted web connectors), point your MCP client at `https://searchconsole.googleapis.com/mcp` with scope `https://www.googleapis.com/auth/webmasters.readonly`, and continue through **Advanced -> Continue** on first login.
@@ -101,10 +101,22 @@ skills/kl-seo-geo/
 ├── README.md
 ├── references/
 │   ├── schema-templates.md
-│   └── indexing-and-ci.md
+│   ├── indexing-and-ci.md
+│   ├── gsc-workflows.md
+│   └── entity-and-agentic-ux.md
 └── scripts/
     └── inspect_url.py
 ```
+
+## Changelog
+
+### 2026-12-25 - Progressive disclosure refactor (smaller context footprint)
+
+- **Extracted two on-demand reference files** without removing any guidance, rules, or verified API details:
+  - `references/gsc-workflows.md` - moved the full Google Search Console REST API section, undocumented GSC MCP (`https://searchconsole.googleapis.com/mcp`) setup (User OAuth + Service Account JWT), live-verified tool schemas, all 6 analytical checks (including `GENERATIVE_AI` and 8+ word question discovery), and verified server constraints.
+  - `references/entity-and-agentic-ux.md` - moved retrieval content guidelines (E-E-A-T), off-site `sameAs` entity graph, technical hygiene, e-commerce AI readiness, Agentic UX (Accessibility Tree & WebMCP), CDN/WAF notes, and AI referral tracking.
+- **Trimmed `SKILL.md` and frontmatter `description`:** reduced `SKILL.md` from 261 lines (26.1 KB) to 117 lines (10.2 KB, -61%) so every SEO audit loads only the core workflow, 6 blind spots, and `inspect_url.py` commands upfront. A shorter YAML `description` also lowers the standing token cost injected into every session where `kl-seo-geo` is installed.
+- **Why:** Better context engineering — agents stay sharper and cheaper per turn while still loading full GSC MCP, entity, and Agentic UX details whenever a task actually touches them.
 
 ## License
 
