@@ -11,9 +11,9 @@ Every skill lives under `skills/kl-<name>/` and follows two rules:
 
 | Skill | What it does | Guide |
 |---|---|---|
-| `kl-live-web-research` | Persistent, verifiable local web research workspace per session: query logs, deduplicated sources, clean `raw/` Markdown snapshots, preserved summaries, and a single master `INDEX.md` | [README](./skills/kl-live-web-research/README.md) |
+| `kl-live-web-research` | Persistent, verifiable local web research workspace per session: query logs, deduplicated sources, clean `raw/` Markdown snapshots, preserved summaries, and a single master `INDEX.md` | [README](./skills/kl-live-web-research/README.md) · [Walkthrough](https://lapuh.fyi/en/guides/local-research-workspace) |
 | `kl-safe-disk-cleanup` | Cross-platform, safety-first disk cleanup workflow: read-only audit, cloud placeholder protection, `SHA256` duplicate scanner, reversible quarantine with rollback manifests, and verified archive offloading | [README](./skills/kl-safe-disk-cleanup/README.md) |
-| `kl-seo-geo` | Local-first, zero-dependency SEO, GEO, and Agentic UX audit playbook: Python URL inspector (sitemap sampling, baseline regression diff, optional PageSpeed v5 & slow link check), AI crawler rules, Schema.org JSON-LD, IndexNow CI/CD, and Google Search Console REST + optional MCP (`GENERATIVE_AI`) workflows | [README](./skills/kl-seo-geo/README.md) |
+| `kl-seo-geo` | Local-first, zero-dependency SEO, GEO, and Agentic UX audit playbook: Python URL inspector (sitemap sampling, baseline regression diff, optional PageSpeed v5 & slow link check), AI crawler rules, Schema.org JSON-LD, IndexNow CI/CD, and Google Search Console REST + optional MCP (`GENERATIVE_AI`) workflows | [README](./skills/kl-seo-geo/README.md) · [Walkthrough](https://lapuh.fyi/en/guides/google-search-console-mcp-and-kl-seo-geo) |
 | `kl-plain-language` | Manual opt-in ISO 24495-1:2023 plain-language mode (`/kl-plain-language`): crisp, scannable, action-first replies or full sessions without losing technical accuracy | [README](./skills/kl-plain-language/README.md) |
 
 ## Installing a Skill
@@ -40,4 +40,4 @@ Every skill, instruction file, template, and script in this repository is provid
 
 ## License
 
-MIT License - Copyright (c) 2026 Kristjan Lapuh (see [LICENSE](./LICENSE)).
+MIT License - Copyright (c) 2026 [Kristjan Lapuh](https://lapuh.fyi/) (see [LICENSE](./LICENSE)).
