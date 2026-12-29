@@ -4,7 +4,7 @@ Load this file during **Phases 3 and 4** only.
 
 ## 1. Extracting Sharpest Conflicts (3-6 Disputes)
 
-Read the `aggregate_council.py` output and scan Round 1 reports for **genuine structural conflicts** — situations where blindly applying Member X's recommendation breaks Member Y's constraint or creates a new risk. Typical patterns:
+Read the `aggregate_council.py` output and scan Round 1 reports for **genuine structural conflicts** - situations where blindly applying Member X's recommendation breaks Member Y's constraint or creates a new risk. Typical patterns:
 
 - **Remove vs. Keep:** e.g., Adversary demands deleting pre-moderation/logging/telemetry; Regulator proves deletion triggers an immediate privacy/safety fine.
 - **Transparency vs. Liability/PR:** e.g., Journalist demands a loud public notice; PR/Litigator warns it triggers defamation claims or Streisand amplification.
@@ -92,7 +92,7 @@ Deduplicated list of genuine existential/legal/technical blockers across the cou
 
 ## 4. `P1_OWNER_TRADEOFF` - Conscious Owner Risk Decisions
 
-Deduplicated table of legitimate risks that are **not** automatic hard blockers — present **Risk | Option A (Safer) | Option B (Leaner/Faster) | Owner Decision** so the user avoids over-conservative paralysis.
+Deduplicated table of legitimate risks that are **not** automatic hard blockers - present **Risk | Option A (Safer) | Option B (Leaner/Faster) | Owner Decision** so the user avoids over-conservative paralysis.
 
 ## 5. `P2_IMPROVEMENT` - Optional Polish
 

@@ -13,9 +13,9 @@ Load this file during **Phase 1** only.
 
 Councils fail when every persona marks every annoyance as existential. Enforce these three exact tags on every finding (one tag per finding line/heading, **never** inside prose examples unless inside a fenced code block):
 
-- **`[P0_HARD_BLOCKER]`** — Concrete legal illegality, unrecoverable financial/personal liability, data loss, catastrophic methodological invalidity, or hard launch impossibility. Do **not** use for stylistic preferences or minor edge cases. Must cite evidence (file path + line, calculation, or verified legal/regulatory source).
-- **`[P1_OWNER_TRADEOFF]`** — Real strategic, reputational, cost, UX, or business risk where reasonable owners may accept the risk consciously with mitigations or monitoring. Always state the mitigation option AND the consequence of accepting the risk.
-- **`[P2_IMPROVEMENT]`** — High-value optimization, clarity improvement, or defensive polish that does not block launch.
+- **`[P0_HARD_BLOCKER]`** - Concrete legal illegality, unrecoverable financial/personal liability, data loss, catastrophic methodological invalidity, or hard launch impossibility. Do **not** use for stylistic preferences or minor edge cases. Must cite evidence (file path + line, calculation, or verified legal/regulatory source).
+- **`[P1_OWNER_TRADEOFF]`** - Real strategic, reputational, cost, UX, or business risk where reasonable owners may accept the risk consciously with mitigations or monitoring. Always state the mitigation option AND the consequence of accepting the risk.
+- **`[P2_IMPROVEMENT]`** - High-value optimization, clarity improvement, or defensive polish that does not block launch.
 
 ## 3. Live Web Verification Mandate
 
@@ -23,7 +23,7 @@ Every persona reviewing statutes, tax/labor law, data protection, licensing, pla
 
 - Record the exact verification date and source URL next to each claim.
 - Never extrapolate or invent statute numbers, court citations, prices, or license clauses from memory.
-- If a source is inaccessible (paywall, login, `HTTP 401/403/429`, anti-bot gate) or a fact depends on the user's private accounts/databases/contracts, mark that line **`[UNVERIFIED]`** and move on — never bypass access controls.
+- If a source is inaccessible (paywall, login, `HTTP 401/403/429`, anti-bot gate) or a fact depends on the user's private accounts/databases/contracts, mark that line **`[UNVERIFIED]`** and move on - never bypass access controls.
 
 ## 4. Blind Member Prompt Skeleton
 
@@ -41,7 +41,7 @@ STRICT RULES:
 3. EVIDENCE & LIVE VERIFICATION: Ground technical/project claims in exact file paths and line numbers. Verify time-sensitive laws, taxes, regulations, licenses, and pricing live via web search against official primary sources, citing URLs and capture date.
 4. UNCERTAINTY: Tag anything you cannot verify directly (private dashboards, live DB contents, signed contracts, inaccessible sources) with `[UNVERIFIED]`.
 5. CALIBRATION: Do NOT inflate preferences into P0s. Use `[P0_HARD_BLOCKER]` strictly for illegal, catastrophic, or impossible blockers; use `[P1_OWNER_TRADEOFF]` for real risks the owner may consciously accept; use `[P2_IMPROVEMENT]` for polish.
-6. Stay faithfully in your assigned persona — attack or defend from that exact lens without softening your verdict to please the user.
+6. Stay faithfully in your assigned persona - attack or defend from that exact lens without softening your verdict to please the user.
 
 PROJECT INPUTS TO INSPECT:
 [<Exact list of project paths, docs, or brief>]
@@ -92,6 +92,6 @@ After writing the file, reply to the coordinator in 2-4 concise sentences with y
 
 If the current agent runtime cannot spawn isolated subagents:
 
-1. **Stop immediately** — do not simulate Round 1 members inside one conversation.
+1. **Stop immediately** - do not simulate Round 1 members inside one conversation.
 2. Write one standalone, self-contained prompt file per member inside `<council-dir>/manual_prompts/<ID>_prompt.md` using the skeleton above.
 3. Instruct the user to open each prompt in a separate fresh chat session, save each output into `<council-dir>/reports/<ID>_<slug>.md`, and then re-invoke the skill at Phase 2 (`aggregate_council.py`) to run deterministic aggregation and cross-examination.

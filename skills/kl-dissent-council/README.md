@@ -75,7 +75,7 @@ Install the kl-dissent-council skill from https://github.com/kristjanlapuh/agent
 python "<SKILLS_DIR>/kl-dissent-council/scripts/init_council.py" \
   --topic "SaaS Pricing Launch" \
   --depth full \
-  --jurisdiction "EU / Germany" \
+  --jurisdiction "EU / <country>" \
   --members-file members.json \
   --ensure-gitignore
 

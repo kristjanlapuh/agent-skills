@@ -19,7 +19,7 @@ Inside the Search Console UI, monitor:
 
 > **Important separation:** installing `kl-seo-geo` does **not** connect your Google account or ask for credentials. The skill runs standalone locally and against public URLs. Connecting Google Search Console MCP is a **separate, optional OAuth setup** configured inside your AI client (Antigravity, Claude Code, Cursor, etc.).
 >
-> **Status & maintenance warning (Last verified: 2026-12-23):** `https://searchconsole.googleapis.com/mcp` is an official Google endpoint that is currently **undocumented** (first reported publicly on Dec 22, 2026) and carries no stability guarantee or SLA. Re-verify availability and tool signatures periodically (for example weekly) and keep critical automated pipelines on the documented GSC REST API.
+> **Status & maintenance warning (Last verified: 2026-12-28):** `https://searchconsole.googleapis.com/mcp` is an official Google endpoint that is currently **undocumented** (first reported publicly on Dec 22, 2026) and carries no stability guarantee or SLA. Re-verify availability and tool signatures periodically (for example weekly) and keep critical automated pipelines on the documented GSC REST API.
 
 ### One-Time Authentication Setup (Separate from Skill Install)
 
@@ -36,7 +36,7 @@ Two authentication modes are verified live (`HTTP 200` on `2026-12-23`):
 
 *Client-support caveat:* some MCP clients handle custom OAuth for remote HTTP endpoints natively, while others currently require a small local OAuth/JWT bridge script.
 
-### Live-Verified Tools & Parameters (`Last verified: 2026-12-23`)
+### Live-Verified Tools & Parameters (`Last verified: 2026-12-28`)
 
 Run `python "<skill-dir>/scripts/inspect_url.py" --check-gsc-mcp --format markdown` anytime (zero credentials required) to verify the endpoint (`protocolVersion: "2025-03-26"`) and inspect current schemas:
 - **`sites_list`** - lists verified Search Console properties accessible to the authenticated identity.

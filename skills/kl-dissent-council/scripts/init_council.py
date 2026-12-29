@@ -99,7 +99,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--jurisdiction",
         default="unspecified",
-        help="Primary legal/regulatory jurisdiction (e.g. 'EU / Slovenia', 'US (Delaware)').",
+        help="Primary legal/regulatory jurisdiction (e.g. 'EU / <country>', 'US (<state>)', 'UK').",
     )
     parser.add_argument(
         "--mode",

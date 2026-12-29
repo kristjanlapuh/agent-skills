@@ -1,14 +1,14 @@
 # Conflict Axes & Project Archetype Matrices
 
-Load this file during **Phase 0 (Calibration)** only. Never paste these roles blindly — adapt every persona's name, specialty, incentives, and local legal/market grounding to the specific project under review.
+Load this file during **Phase 0 (Calibration)** only. Never paste these roles blindly - adapt every persona's name, specialty, incentives, and local legal/market grounding to the specific project under review.
 
 ## 1. The Structural Tension Rule
 
 Every cluster consists of **exactly 3 personas** engineered to disagree on real trade-offs:
 
-1. **Builder / Advocate** — Wants the project to ship cleanly and achieve its goal; optimizes for velocity, pragmatism, differentiation, and user value.
-2. **Regulator / Purist / Methodologist** — Enforces law, standards, statistical rigor, long-term maintainability, ethics, or institutional credibility; refuses shortcuts.
-3. **Hostile Adversary / Cynical Skeptic** — Actively tries to break, sue, reject, mock, churn from, or exploit the project from the outside (opposing counsel, tax/labor auditor, cynical buyer, investigative journalist, competitor, burned-out maintainer).
+1. **Builder / Advocate** - Wants the project to ship cleanly and achieve its goal; optimizes for velocity, pragmatism, differentiation, and user value.
+2. **Regulator / Purist / Methodologist** - Enforces law, standards, statistical rigor, long-term maintainability, ethics, or institutional credibility; refuses shortcuts.
+3. **Hostile Adversary / Cynical Skeptic** - Actively tries to break, sue, reject, mock, churn from, or exploit the project from the outside (opposing counsel, tax/labor auditor, cynical buyer, investigative journalist, competitor, burned-out maintainer).
 
 > A cluster where all three personas share the same worldview is defective and must be redesigned before Wave 1.
 
