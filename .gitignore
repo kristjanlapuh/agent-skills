@@ -3,6 +3,7 @@ __pycache__/
 *.pyo
 .env
 sessions/
+.audit/
 .sessions_index.lock
 .DS_Store
 Thumbs.db
