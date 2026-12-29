@@ -1,11 +1,6 @@
 ---
 name: kl-safe-disk-cleanup
-description: >-
-  Cross-platform, safety-first disk cleanup workflow with read-only auditing,
-  cloud placeholder protection (OneDrive/iCloud/Dropbox), interactive risk
-  boundaries, SHA256 duplicate detection, reversible quarantine/rollback
-  manifests, and verified archive offloading. Always responds and writes
-  reports in the user's language.
+description: "Cross-platform, safety-first disk cleanup with read-only audits, cloud placeholder protection, SHA256 duplicates, reversible quarantine, and verified offloading."
 ---
 
 # Safe Disk Cleanup (`kl-safe-disk-cleanup`)

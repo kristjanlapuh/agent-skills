@@ -116,7 +116,7 @@ skills/kl-seo-geo/
   - `references/gsc-workflows.md` - moved the full Google Search Console REST API section, undocumented GSC MCP (`https://searchconsole.googleapis.com/mcp`) setup (User OAuth + Service Account JWT), live-verified tool schemas, all 6 analytical checks (including `GENERATIVE_AI` and 8+ word question discovery), and verified server constraints.
   - `references/entity-and-agentic-ux.md` - moved retrieval content guidelines (E-E-A-T), off-site `sameAs` entity graph, technical hygiene, e-commerce AI readiness, Agentic UX (Accessibility Tree & WebMCP), CDN/WAF notes, and AI referral tracking.
 - **Trimmed `SKILL.md` and frontmatter `description`:** reduced `SKILL.md` from 261 lines (26.1 KB) to 117 lines (10.2 KB, -61%) so every SEO audit loads only the core workflow, 6 blind spots, and `inspect_url.py` commands upfront. A shorter YAML `description` also lowers the standing token cost injected into every session where `kl-seo-geo` is installed.
-- **Why:** Better context engineering — agents stay sharper and cheaper per turn while still loading full GSC MCP, entity, and Agentic UX details whenever a task actually touches them.
+- **Why:** Better context engineering - agents stay sharper and cheaper per turn while still loading full GSC MCP, entity, and Agentic UX details whenever a task actually touches them.
 
 ### 2026-12-23 - Added 6th GSC MCP check for 8+ word long-tail questions
 

@@ -1,10 +1,6 @@
 ---
 name: kl-live-web-research
-description: >-
-  Structured live web research with a persistent per-session local archive:
-  query logs, deduplicated sources, clean Markdown snapshots of primary pages
-  (raw/), an automatically maintained INDEX.md, and stdlib-only Python tools.
-  Always responds, names sessions, and writes summaries in the user's language.
+description: "Structured live web research with per-session local archives, query logs, clean raw/ Markdown snapshots, master INDEX.md, and stdlib Python tools."
 ---
 
 # Live Web Research (`kl-live-web-research`)

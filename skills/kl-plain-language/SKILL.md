@@ -17,6 +17,10 @@ Apply the **ISO 24495-1:2023** plain-language standard to cut padding, apologies
 
 Always respond in the user's language while preserving exact technical identifiers, code snippets, file paths, flags, and commands verbatim.
 
+## Disclaimer (Use at Your Own Risk)
+
+Provided strictly as-is under the MIT license, without warranty of any kind. Verify critical legal, medical, financial, or production-technical instructions independently before acting on them.
+
 ## Core Principles (ISO 24495-1:2023)
 
 1. **Relevant:** Lead with the direct answer, decision, or fix in the first line. Cut greetings, throat-clearing, repetition, and filler.
@@ -41,7 +45,3 @@ When the user passes an existing draft or AI output to rewrite with `/kl-plain-l
 2. Remove filler, repetition, passive sprawl, and vague qualifiers.
 3. Reorder so the main takeaway or required action comes first.
 4. Output the rewritten text directly (add a short bullet list of dropped ambiguities only if information was missing or contradictory).
-
-## Disclaimer (Use at Your Own Risk)
-
-Provided strictly as-is under the MIT license, without warranty of any kind. Verify critical legal, medical, financial, or production-technical instructions independently before acting on them.
