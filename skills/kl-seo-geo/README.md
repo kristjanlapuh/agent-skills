@@ -84,14 +84,14 @@ python "<SKILLS_DIR>/kl-seo-geo/scripts/inspect_url.py" --check-gsc-mcp --format
 
 ## Running `scripts/geo_cold_test.py`
 
-Stateless cold citation checks run single-turn web-grounded queries (zero chat history or memory) across any configured provider keys in your environment. Providers without a key are skipped cleanly as `skipped (no API key)`. Start with just one key (for example `GEMINI_API_KEY`) - all other providers are optional.
+Stateless cold citation checks run single-turn web-grounded queries (zero chat history or memory) across any configured provider keys in your environment. Providers without a key are skipped cleanly as `skipped (no API key)`. If you want to stay 100% free, start with a single free-tier `GEMINI_API_KEY` from Google AI Studio (subject to daily grounding limits) - OpenAI, Perplexity, and Anthropic require separate pay-as-you-go API billing. Everything outside `geo_cold_test.py` (`SKILL.md` audits and `scripts/inspect_url.py`) works with zero API keys.
 
 | Provider | Environment Variable | Get Key | Default Model | Override Flag / Env |
 | :--- | :--- | :--- | :--- | :--- |
-| Gemini | `GEMINI_API_KEY` | [Google AI Studio](https://aistudio.google.com/apikey) | `gemini-3.5-flash-lite` | `--gemini-model` / `GEO_GEMINI_MODEL` |
-| OpenAI | `OPENAI_API_KEY` | [OpenAI Platform](https://platform.openai.com/api-keys) | `gpt-4.1-mini` | `--openai-model` / `GEO_OPENAI_MODEL` |
-| Perplexity | `PERPLEXITY_API_KEY` | [Perplexity API](https://www.perplexity.ai/settings/api) | `sonar` | `--perplexity-model` / `GEO_PERPLEXITY_MODEL` |
-| Anthropic | `ANTHROPIC_API_KEY` | [Anthropic Console](https://console.anthropic.com/settings/keys) | `claude-sonnet-4-6` | `--anthropic-model` / `GEO_ANTHROPIC_MODEL` |
+| Gemini | `GEMINI_API_KEY` | [Google AI Studio](https://aistudio.google.com/apikey) (free tier available) | `gemini-3.5-flash-lite` | `--gemini-model` / `GEO_GEMINI_MODEL` |
+| OpenAI | `OPENAI_API_KEY` | [OpenAI Platform](https://platform.openai.com/api-keys) (paid API) | `gpt-4.1-mini` | `--openai-model` / `GEO_OPENAI_MODEL` |
+| Perplexity | `PERPLEXITY_API_KEY` | [Perplexity API](https://www.perplexity.ai/settings/api) (paid API; small monthly credit with Pro) | `sonar` | `--perplexity-model` / `GEO_PERPLEXITY_MODEL` |
+| Anthropic | `ANTHROPIC_API_KEY` | [Anthropic Console](https://console.anthropic.com/settings/keys) (paid API) | `claude-sonnet-4-6` | `--anthropic-model` / `GEO_ANTHROPIC_MODEL` |
 
 ### 1-Minute API Key Setup
 
