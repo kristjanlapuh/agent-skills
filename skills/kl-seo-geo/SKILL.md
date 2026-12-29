@@ -23,6 +23,7 @@ Load reference files only when needed so audits stay focused and light on contex
 
 - `SKILL.md` - audit sequence, six technical blind spots, crawler policy summary, structured data/hreflang rules, and reference routing.
 - `scripts/inspect_url.py` - zero-dependency Python `3.10+` read-only URL inspector (`www`/apex redirects, HTTP `Link` headers, SSR HTML, meta/OG, `canonical`, `hreflang`, JSON-LD, `data-nosnippet`, `/robots.txt`, `/llms.txt`, `--sitemap-sample`, `--save-baseline`/`--diff-baseline`, `--pagespeed`, `--check-links`, `--check-gsc-mcp`).
+- `scripts/geo_cold_test.py` - zero-dependency Python `3.10+` stateless cold GEO citation tester across live web-grounded APIs (Gemini, OpenAI, Perplexity, Anthropic via env vars, with `entity`/`unbranded`/`freshness` matrices and `--save-baseline`/`--diff-baseline`).
 - `references/schema-templates.md` - Schema.org JSON-LD templates (`WebSite`, `Organization`, `LodgingBusiness`, `LocalBusiness`, `Product`, `Article`, `BreadcrumbList`, `FAQPage`).
 - `references/indexing-and-ci.md` - `robots.txt`, optional `/llms.txt`, `hreflang` HTML/XML examples, Bing Webmaster API, GitHub Actions `Notify IndexNow`, CDN/WAF exemptions, and `/.well-known/security.txt`.
 - `references/gsc-workflows.md` - official GSC REST API, undocumented GSC MCP (`https://searchconsole.googleapis.com/mcp`) setup, live-verified schemas, 6 analytical checks (incl. `GENERATIVE_AI` & 8+ word questions), and constraints.
@@ -58,9 +59,13 @@ python "<skill-dir>/scripts/inspect_url.py" "https://example.com" --diff-baselin
 python "<skill-dir>/scripts/inspect_url.py" "https://example.com" --pagespeed --format markdown
 python "<skill-dir>/scripts/inspect_url.py" "https://example.com" --check-links --max-links 15 --delay 1.2 --format markdown
 python "<skill-dir>/scripts/inspect_url.py" --check-gsc-mcp --format markdown
+
+# Optional stateless cold GEO citation test (skips providers without API keys)
+python "<skill-dir>/scripts/geo_cold_test.py" --domain "example.com" --prompts queries.json --format markdown
+python "<skill-dir>/scripts/geo_cold_test.py" --domain "example.com" --prompts queries.json --diff-baseline geo_base.json --format markdown
 ```
 
-Use `--format json` for programmatic chaining. If a target returns `HTTP 401`, `403`, `429`, `451`, or an anti-bot challenge (`"blocked": true`), **never attempt to bypass access controls or CAPTCHAs** - report the block plainly and inspect local source instead.
+Use `--format json` for programmatic chaining. If a target returns `HTTP 401`, `403`, `429`, `451`, or an anti-bot challenge (`"blocked": true`), **never attempt to bypass access controls or CAPTCHAs** - report the block plainly and inspect local source instead. If the user asks to run `geo_cold_test.py` and no provider API keys (`GEMINI_API_KEY`, `PERPLEXITY_API_KEY`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`) are set in the environment, give them a single OS-specific command to set at least one key first instead of returning an all-skipped table.
 
 ### Step 3 - Optional Live Search Console Data
 
@@ -112,6 +117,6 @@ When confirmed, write `SEO_TASKS_<project-name>.md` with step-by-step instructio
 
 Load only the reference matching the task:
 
-- **Content (E-E-A-T), off-site `sameAs` entity graph, technical hygiene, e-commerce AI readiness, Agentic UX (Accessibility Tree / WebMCP), WAF notes & AI referral tracking** -> **`references/entity-and-agentic-ux.md`**
+- **Content (E-E-A-T), off-site `sameAs` entity graph, technical hygiene, e-commerce AI readiness, Agentic UX (Accessibility Tree / WebMCP), WAF notes, AI referral tracking & `geo_cold_test.py` `queries.json` schema** -> **`references/entity-and-agentic-ux.md`**
 - **Google Search Console REST API, undocumented GSC MCP (`https://searchconsole.googleapis.com/mcp`) setup, live-verified tool schemas, 6 analytical checks & constraints** -> **`references/gsc-workflows.md`**
 - **Bing Webmaster Tools, GitHub Actions `Notify IndexNow`, staging safeguards, Brave Search, `robots.txt`, `/llms.txt` & `security.txt`** -> **`references/indexing-and-ci.md`**

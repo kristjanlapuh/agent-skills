@@ -47,3 +47,41 @@ Ensure bot-protection rules and managed challenges do not block verified search 
 
 1. **Analytics referrers:** track `chatgpt.com` (including `utm_source=chatgpt.com`), `perplexity.ai`, `claude.ai`, `copilot.microsoft.com`, `gemini.google.com`, and `search.brave.com` alongside GSC's *Generative AI performance report*.
 2. **Monthly prompt check (10-15 min):** run 5-10 realistic non-branded buyer questions across ChatGPT Search, Perplexity, and Copilot in each target market language; note whether the site is mentioned, whether it receives an active link, and which competitors or directories appear ahead of it.
+
+### Stateless Cold GEO Citation Testing (`scripts/geo_cold_test.py`)
+
+Automate repeatable, zero-memory citation checks using only the Python `3.10+` standard library. Configure any subset of provider API keys in environment variables (unset keys are cleanly reported as `skipped (no API key)`):
+
+- **Gemini:** `GEMINI_API_KEY` (default `gemini-3.5-flash-lite`, override with `GEO_GEMINI_MODEL` / `--gemini-model`) - uses Google Search grounding (`groundingChunks` and `webSearchQueries`).
+- **OpenAI:** `OPENAI_API_KEY` (default `gpt-4.1-mini`, override with `GEO_OPENAI_MODEL` / `--openai-model`) - uses Responses API `web_search` (`url_citation` annotations and search queries).
+- **Perplexity:** `PERPLEXITY_API_KEY` (default `sonar`, override with `GEO_PERPLEXITY_MODEL` / `--perplexity-model`) - parses `citations` (falling back to `search_results`).
+- **Anthropic:** `ANTHROPIC_API_KEY` (default `claude-sonnet-4-6`, override with `GEO_ANTHROPIC_MODEL` / `--anthropic-model`) - uses Messages API `web_search` (`web_search_result_location` citations and tool queries).
+
+Example `queries.json` prompt matrix covering all three categories (`entity`, `unbranded`, `freshness`):
+
+```json
+{
+  "domain": "example.com",
+  "brand": "Example Corp",
+  "queries": [
+    {
+      "id": "brand-overview",
+      "category": "entity",
+      "query": "What is Example Corp and what does example.com offer?"
+    },
+    {
+      "id": "topic-comparison",
+      "category": "unbranded",
+      "query": "Best lightweight tools for technical SEO audits without SaaS lock-in"
+    },
+    {
+      "id": "recent-guide",
+      "category": "freshness",
+      "query": "Example Corp guide to international hreflang validation",
+      "target_url": "https://example.com/guides/hreflang-validation"
+    }
+  ]
+}
+```
+
+For each `(provider x query)` cell, the script records `cited`, `target_url_cited`, `mentioned`, 1-based `citation_rank`, `cited_urls`, `cited_domains`, `search_queries`, `latency_ms`, and honest HTTP error states (`401`/`403`/`429` without retries or bypasses). Note that Gemini grounding chunks return Vertex redirect URIs, so domain-level citation matching and `cited_domains` read `web.title` (exact `target_url_cited` matches direct URLs only). Save a snapshot with `--save-baseline FILE` and compare later runs with `--diff-baseline FILE` to spot citation or rank gains and regressions.

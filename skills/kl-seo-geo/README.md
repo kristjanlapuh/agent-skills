@@ -6,17 +6,18 @@ Grounded in Google's December 2026 generative search guidance, `kl-seo-geo` focu
 
 ## Design Principles
 
-`kl-seo-geo` stays small and self-contained: seven readable files using only the Python `3.10+` standard library, with no external packages and no required third-party SaaS accounts. Everything under the hood is written in international English, while the agent responds, names handoff files, and writes audit reports in whatever language you use. Optional Google integrations (PageSpeed Insights v5 and Search Console MCP) connect directly to Google endpoints without an intermediary service.
+`kl-seo-geo` stays small and self-contained: eight readable files using only the Python `3.10+` standard library, with no external packages and no required third-party SaaS accounts. Everything under the hood is written in international English, while the agent responds, names handoff files, and writes audit reports in whatever language you use. Optional Google integrations (PageSpeed Insights v5 and Search Console MCP) and cold GEO API tests (`scripts/geo_cold_test.py`) connect directly to provider endpoints using environment variables only.
 
 ## Disclaimer - Use at Your Own Risk
 
-Use this skill, its templates, and `scripts/inspect_url.py` strictly at your own risk, without warranty of any kind. Review proposed redirects, `robots.txt` edits, structured data changes, WAF rules, and CI/CD steps before applying them to a production site.
+Use this skill, its templates, `scripts/inspect_url.py`, and `scripts/geo_cold_test.py` strictly at your own risk, without warranty of any kind. Review proposed redirects, `robots.txt` edits, structured data changes, WAF rules, and CI/CD steps before applying them to a production site.
 
 ## Key Features
 
 - **User's language automatically:** instructions, templates, and scripts are written in international English; the agent responds, names handoff files, and writes audit reports in your language.
-- **Zero external dependencies:** `scripts/inspect_url.py` uses only the Python `3.10+` standard library (`gzip`, `xml.etree.ElementTree`, `html.parser`, `urllib`).
-- **Context-light layout:** core audit logic, six blind spots, and routing sit in a compact `SKILL.md` (117 lines), while full JSON-LD templates, CI/CD/WAF snippets, GSC REST/MCP guides, and off-site entity/Agentic UX checklists live in `references/` and are loaded only when needed.
+- **Zero external dependencies:** `scripts/inspect_url.py` and `scripts/geo_cold_test.py` use only the Python `3.10+` standard library (`gzip`, `xml.etree.ElementTree`, `html.parser`, `urllib`, `json`).
+- **Context-light layout:** core audit logic, six blind spots, and routing sit in a compact `SKILL.md` (122 lines), while full JSON-LD templates, CI/CD/WAF snippets, GSC REST/MCP guides, and off-site entity/Agentic UX/cold GEO checklists live in `references/` and are loaded only when needed.
+- **Stateless cold GEO citation tester:** `scripts/geo_cold_test.py` checks `entity`, `unbranded`, and `freshness` prompts across live web-grounded Gemini, OpenAI, Perplexity, and Anthropic APIs (skipping unset keys cleanly) with `--save-baseline` / `--diff-baseline` regression tracking.
 - **Six technical blind spots:** catches `data-nosnippet` / statutory footer snippet leaks, uncanonicalized `www`/apex hosts, conflicting HTTP `Link: hreflang` headers, duplicate title suffixes / inherited root canonicals, leftover framework starter favicons, and missing `WebSite` / incomplete `Article` JSON-LD.
 - **Single-pass and multi-page checks:** inspects `H1`-`H3`, missing image `alt`, `viewport`, active `noindex`, HTML size, `gzip` compression, `HSTS`, optional `--sitemap-sample N`, pre/post-deploy `--save-baseline` / `--diff-baseline`, optional Google PageSpeed Insights v5 (`--pagespeed`), and strictly opt-in rate-limited `--check-links`.
 - **Global by design:** uses ISO 4217 currencies (`USD`, `EUR`, `GBP`, `AUD`, `CAD`, `JPY`), both plain language and language-region `hreflang` pairs (`en-US`, `en-GB`, `de-DE`, `de-AT`, `de-CH`, `es-ES`, `es-MX`), and global entity directories (Google Business Profile, Apple Business Connect, Bing Places, Yelp/BBB, G2/Capterra/Trustpilot, Clutch/Sortlist).
@@ -30,7 +31,7 @@ Use this skill, its templates, and `scripts/inspect_url.py` strictly at your own
 | **Content & Meta** | `<title>` suffix duplication, brand name in `<meta name="description">`, `H1`-`H3`, missing `alt`, `viewport`, `data-nosnippet`, Open Graph (`1200x630`), E-E-A-T |
 | **Schema** | JSON-LD `@graph` (`WebSite` + entity), `LodgingBusiness`, `LocalBusiness`/`ProfessionalService`, `Product`/`Offer`, `Article`, `BreadcrumbList`, `FAQPage` |
 | **AI & Agentic UX** | Server-rendered HTML check, semantic controls, Accessibility Tree, optional `/llms.txt`, WebMCP readiness, CDN/WAF bot rules |
-| **Performance & Data** | Optional Google PageSpeed Insights v5 (`--pagespeed`), GSC REST API + optional GSC MCP (`GENERATIVE_AI`), Bing Webmaster Tools, IndexNow CI/CD, Brave Search |
+| **Performance & Data** | Optional Google PageSpeed Insights v5 (`--pagespeed`), GSC REST API + optional GSC MCP (`GENERATIVE_AI`), stateless cold GEO tester (`geo_cold_test.py`), Bing Webmaster Tools, IndexNow CI/CD, Brave Search |
 
 ## Quick Install
 
@@ -42,7 +43,10 @@ Open a new chat in Google Antigravity (or another `SKILL.md`-compatible agent) a
 Install the kl-seo-geo skill from https://github.com/kristjanlapuh/agent-skills (subdirectory skills/kl-seo-geo):
 1. Verify that Python 3.10+ is installed (stop and tell me if not).
 2. Clone or download https://github.com/kristjanlapuh/agent-skills into a temporary folder and copy skills/kl-seo-geo/ (SKILL.md, README.md, references/, and scripts/) into my global skills directory (~/.gemini/config/skills/kl-seo-geo/ on macOS/Linux, or %USERPROFILE%\.gemini\config\skills\kl-seo-geo\ on Windows). Remove the temporary folder afterward.
-3. Run a read-only check: `python "<SKILLS_DIR>/kl-seo-geo/scripts/inspect_url.py" --help` to confirm everything loads cleanly.
+3. Run read-only checks:
+   - `python "<SKILLS_DIR>/kl-seo-geo/scripts/inspect_url.py" --help`
+   - `python "<SKILLS_DIR>/kl-seo-geo/scripts/geo_cold_test.py" --help`
+   to confirm everything loads cleanly.
 4. Confirm the installed path and show me how to run my first SEO/GEO audit.
 ```
 
@@ -78,6 +82,64 @@ python "<SKILLS_DIR>/kl-seo-geo/scripts/inspect_url.py" --check-gsc-mcp --format
 
 > **WAF note on `--check-links` and `--sitemap-sample`:** both flags enforce a polite delay (`--delay`, default `1.2s`, minimum `0.5s`) and abort remaining checks immediately if the site returns `HTTP 403` or `429` so they do not overwhelm your server or trip WAF rules.
 
+## Running `scripts/geo_cold_test.py`
+
+Stateless cold citation checks run single-turn web-grounded queries (zero chat history or memory) across any configured provider keys in your environment. Providers without a key are skipped cleanly as `skipped (no API key)`. Start with just one key (for example `GEMINI_API_KEY`) - all other providers are optional.
+
+| Provider | Environment Variable | Get Key | Default Model | Override Flag / Env |
+| :--- | :--- | :--- | :--- | :--- |
+| Gemini | `GEMINI_API_KEY` | [Google AI Studio](https://aistudio.google.com/apikey) | `gemini-3.5-flash-lite` | `--gemini-model` / `GEO_GEMINI_MODEL` |
+| OpenAI | `OPENAI_API_KEY` | [OpenAI Platform](https://platform.openai.com/api-keys) | `gpt-4.1-mini` | `--openai-model` / `GEO_OPENAI_MODEL` |
+| Perplexity | `PERPLEXITY_API_KEY` | [Perplexity API](https://www.perplexity.ai/settings/api) | `sonar` | `--perplexity-model` / `GEO_PERPLEXITY_MODEL` |
+| Anthropic | `ANTHROPIC_API_KEY` | [Anthropic Console](https://console.anthropic.com/settings/keys) | `claude-sonnet-4-6` | `--anthropic-model` / `GEO_ANTHROPIC_MODEL` |
+
+### 1-Minute API Key Setup
+
+**Windows (PowerShell):**
+
+```powershell
+# Current terminal session only
+$env:GEMINI_API_KEY = "your_key_here"
+
+# Permanent for your user (open a new terminal afterward)
+setx GEMINI_API_KEY "your_key_here"
+```
+
+**macOS / Linux (bash/zsh):**
+
+```bash
+export GEMINI_API_KEY="your_key_here"
+```
+
+Repeat with `PERPLEXITY_API_KEY`, `OPENAI_API_KEY`, or `ANTHROPIC_API_KEY` for any additional providers you want to compare.
+
+```bash
+# Quick inline queries (skips providers whose env var is unset)
+python "<SKILLS_DIR>/kl-seo-geo/scripts/geo_cold_test.py" \
+  --domain "example.com" \
+  --brand "Example Corp" \
+  --query "entity:What is Example Corp?" \
+  --query "unbranded:best zero-dependency SEO audit script" \
+  --format markdown
+
+# Prompt matrix from JSON (entity / unbranded / freshness) + baseline snapshot
+python "<SKILLS_DIR>/kl-seo-geo/scripts/geo_cold_test.py" \
+  --domain "example.com" \
+  --prompts queries.json \
+  --providers gemini,openai,perplexity \
+  --save-baseline geo_baseline.json \
+  --format markdown
+
+# Compare a later run against a saved baseline
+python "<SKILLS_DIR>/kl-seo-geo/scripts/geo_cold_test.py" \
+  --domain "example.com" \
+  --prompts queries.json \
+  --diff-baseline geo_baseline.json \
+  --format markdown
+```
+
+See **`references/entity-and-agentic-ux.md`** for the `queries.json` example schema and recorded metrics (`cited`, `target_url_cited`, `mentioned`, `citation_rank`, `cited_urls`, `cited_domains`, `search_queries`, `latency_ms`). HTTP `401`/`403`/`429` errors are reported honestly without retries or bypasses.
+
 ## Optional: Connect Google Search Console MCP (Separate OAuth Layer)
 
 **Read this first:** installing `kl-seo-geo` does **not** connect your Google account, does **not** include any credentials, and does **not** require Google Auth. The skill runs fully standalone using local codebase checks and `scripts/inspect_url.py`.
@@ -105,10 +167,16 @@ skills/kl-seo-geo/
 │   ├── gsc-workflows.md
 │   └── entity-and-agentic-ux.md
 └── scripts/
-    └── inspect_url.py
+    ├── inspect_url.py
+    └── geo_cold_test.py
 ```
 
 ## Changelog
+
+### 2026-12-30 - Added stateless cold GEO citation tester (`geo_cold_test.py`)
+
+- **Added `scripts/geo_cold_test.py` (Python `3.10+` stdlib only):** executes single-turn, web-grounded citation and mention checks across Gemini (`google_search`), OpenAI (`/v1/responses` `web_search`), Perplexity (`sonar`), and Anthropic (`/v1/messages` `web_search`) using environment variables only, skipping unset keys cleanly as `skipped (no API key)` and supporting `entity`/`unbranded`/`freshness` matrices plus `--save-baseline`/`--diff-baseline`.
+- **Aligned documentation:** documented the `queries.json` schema in `references/entity-and-agentic-ux.md`, routed cold checks from `SKILL.md`, and added CLI examples and env var tables to `README.md`.
 
 ### 2026-12-25 - Progressive disclosure refactor (smaller context footprint)
 
