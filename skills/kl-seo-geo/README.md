@@ -84,11 +84,11 @@ python "<SKILLS_DIR>/kl-seo-geo/scripts/inspect_url.py" --check-gsc-mcp --format
 
 ## Running `scripts/geo_cold_test.py`
 
-Stateless cold citation checks run single-turn web-grounded queries (zero chat history or memory) across any configured provider keys in your environment. Providers without a key are skipped cleanly as `skipped (no API key)`. If you want to stay 100% free, start with a single free-tier `GEMINI_API_KEY` from Google AI Studio (subject to daily grounding limits) - OpenAI, Perplexity, and Anthropic require separate pay-as-you-go API billing. Everything outside `geo_cold_test.py` (`SKILL.md` audits and `scripts/inspect_url.py`) works with zero API keys.
+Stateless cold citation checks run single-turn web-grounded queries (zero chat history or memory) across any configured provider keys in your environment. Providers without a key are skipped cleanly as `skipped (no API key)`. For Gemini `google_search` grounding, `GEMINI_API_KEY` must come from a Google Cloud project with billing enabled (Paid Tier includes 5,000 free search queries/month on Gemini 3+; completely unbilled Free Tier keys return `HTTP 429`). OpenAI, Perplexity, and Anthropic require separate pay-as-you-go API billing. You can start with a single provider key; everything outside `geo_cold_test.py` (`SKILL.md` audits and `scripts/inspect_url.py`) works with zero API keys.
 
 | Provider | Environment Variable | Get Key | Default Model | Override Flag / Env |
 | :--- | :--- | :--- | :--- | :--- |
-| Gemini | `GEMINI_API_KEY` | [Google AI Studio](https://aistudio.google.com/apikey) (free tier available) | `gemini-3.5-flash-lite` | `--gemini-model` / `GEO_GEMINI_MODEL` |
+| Gemini | `GEMINI_API_KEY` | [Google AI Studio](https://aistudio.google.com/apikey) (Paid Tier required for Search grounding; 5,000 free searches/mo on Gemini 3+) | `gemini-3.5-flash-lite` | `--gemini-model` / `GEO_GEMINI_MODEL` |
 | OpenAI | `OPENAI_API_KEY` | [OpenAI Platform](https://platform.openai.com/api-keys) (paid API) | `gpt-4.1-mini` | `--openai-model` / `GEO_OPENAI_MODEL` |
 | Perplexity | `PERPLEXITY_API_KEY` | [Perplexity API](https://www.perplexity.ai/settings/api) (paid API; small monthly credit with Pro) | `sonar` | `--perplexity-model` / `GEO_PERPLEXITY_MODEL` |
 | Anthropic | `ANTHROPIC_API_KEY` | [Anthropic Console](https://console.anthropic.com/settings/keys) (paid API) | `claude-sonnet-4-6` | `--anthropic-model` / `GEO_ANTHROPIC_MODEL` |
