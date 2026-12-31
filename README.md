@@ -17,6 +17,7 @@ Every skill lives under `skills/kl-<name>/` and follows two rules:
 | `kl-plain-language` | Manual opt-in ISO 24495-1:2023 plain-language mode (`/kl-plain-language`): crisp, scannable, action-first replies or full sessions without losing technical accuracy | `SKILL.md only` | [README](./skills/kl-plain-language/README.md) |
 | `kl-dissent-council` | Two-round blind adversarial specialist council (`6` or `12` isolated subagents + mandatory cross-examination) for pre-code strategy, legal, pricing, product, whitepaper, hardware, and architecture reviews with stdlib Python scripts | `Isolated subagents + Python 3.10+` | [README](./skills/kl-dissent-council/README.md) |
 | `kl-red-blue-audit` | Tech-agnostic, strictly read-only Red vs. Blue code security audit (Scope Architect, Red + Blind Red, Blue PoCs, optional loopback Live Sandbox with canary leak scanning, Re-Audit/Waivers, and Cold Review) with stdlib Python scripts | `Isolated subagents + Python 3.10+` | [README](./skills/kl-red-blue-audit/README.md) |
+| `kl-doc-dx-audit` | Read-only, code-first documentation drift audit, DX friction review, and offline HTML/manual writer (Pass 1 audit -> Pass 2 verify & publish) with stdlib Python scripts | `Python 3.10+` | [README](./skills/kl-doc-dx-audit/README.md) |
 
 ## Installing a Skill
 
