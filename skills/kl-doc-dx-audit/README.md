@@ -1,6 +1,6 @@
 # kl-doc-dx-audit
 
-A tech-agnostic, **strictly read-only** documentation drift audit, developer-experience (DX) friction review, and offline HTML/manual writer for **Google Antigravity** and compatible agent runtimes that support `SKILL.md` (with Python `3.10+`).
+A tech-agnostic, **strictly read-only** documentation drift audit, developer-experience (DX) friction review, and offline HTML/manual writer for any AI agent supporting the open [`SKILL.md`](https://agentskills.io/) format and Python `3.10+`.
 
 `kl-doc-dx-audit` runs a disciplined code-first cycle: in **Pass 1**, it reads your source code *before* your docs to expose contradictions, missing coverage, and real onboarding/API friction; after you or your coding agent fix the findings, **Pass 2** verifies every item directly against HEAD, honors intentional security-first decisions, and outputs an operator manual, use-case playbooks, and a self-contained offline HTML documentation file.
 
@@ -40,14 +40,20 @@ Use this skill, its templates, and its scripts strictly at your own risk, withou
 
 ## Quick Install
 
-### One-Prompt Agent Install (Recommended)
+### Universal CLI (`npx skills`)
 
-Open a new chat in Google Antigravity (or another `SKILL.md`-compatible runtime) and paste:
+```bash
+npx skills add kristjanlapuh/agent-skills --skill kl-doc-dx-audit
+```
+
+### One-Prompt Agent Install (Any `SKILL.md` Agent)
+
+Open a new chat in your AI agent (Claude Code, Codex, Cursor, Windsurf, Copilot, Gemini CLI, Google Antigravity, or any `SKILL.md`-compatible runtime) and paste:
 
 ```text
 Install the kl-doc-dx-audit skill from https://github.com/kristjanlapuh/agent-skills (subdirectory skills/kl-doc-dx-audit):
 1. Verify that Python 3.10+ is installed (stop and tell me if not).
-2. Clone or download https://github.com/kristjanlapuh/agent-skills into a temporary folder and copy skills/kl-doc-dx-audit/ (SKILL.md, README.md, references/, and scripts/) into my global skills directory (~/.gemini/config/skills/kl-doc-dx-audit/ on macOS/Linux, or %USERPROFILE%\.gemini\config\skills\kl-doc-dx-audit\ on Windows). Remove the temporary folder afterward.
+2. Clone or download https://github.com/kristjanlapuh/agent-skills into a temporary folder and copy skills/kl-doc-dx-audit/ (SKILL.md, README.md, references/, and scripts/) into your native skills directory (for example ~/.claude/skills/, ~/.codex/skills/, ~/.cursor/skills/, ~/.agents/skills/, or ~/.gemini/config/skills/ depending on the runtime I am using). Remove the temporary folder afterward.
 3. Run read-only checks:
    - python "<SKILLS_DIR>/kl-doc-dx-audit/scripts/init_doc_audit.py" --help
    - python "<SKILLS_DIR>/kl-doc-dx-audit/scripts/doc_audit_summary.py" --help
@@ -58,9 +64,7 @@ Install the kl-doc-dx-audit skill from https://github.com/kristjanlapuh/agent-sk
 ### Manual Install
 
 1. Clone `https://github.com/kristjanlapuh/agent-skills`.
-2. Copy `skills/kl-doc-dx-audit/` into your global skills directory:
-   - **Windows:** `%USERPROFILE%\.gemini\config\skills\kl-doc-dx-audit\`
-   - **macOS / Linux:** `~/.gemini/config/skills/kl-doc-dx-audit/`
+2. Copy `skills/kl-doc-dx-audit/` into your agent's skills directory (`<SKILLS_DIR>/kl-doc-dx-audit/` - see the [Supported Clients & Skills Directories](../../README.md#supported-clients--skills-directories) table in the root README).
 
 ## Running Helper Scripts
 
@@ -88,16 +92,16 @@ python "<SKILLS_DIR>/kl-doc-dx-audit/scripts/verify_doc_artifacts.py" \
 
 ```text
 skills/kl-doc-dx-audit/
-|-- SKILL.md
-|-- README.md
-|-- references/
-|   |-- pass1-audit-protocol.md
-|   |-- pass2-verify-and-write.md
-|   `-- html-docs-blueprint.md
-`-- scripts/
-    |-- init_doc_audit.py
-    |-- doc_audit_summary.py
-    `-- verify_doc_artifacts.py
+├── SKILL.md
+├── README.md
+├── references/
+│   ├── pass1-audit-protocol.md
+│   ├── pass2-verify-and-write.md
+│   └── html-docs-blueprint.md
+└── scripts/
+    ├── init_doc_audit.py
+    ├── doc_audit_summary.py
+    └── verify_doc_artifacts.py
 ```
 
 ## License

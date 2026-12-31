@@ -15,7 +15,7 @@ Ignore cosmetic disagreements or points where all members already agree. Pick **
 
 ## 2. Rebuttal Prompt Template (Targeted Round 2)
 
-Re-engage **only** the 2-3 members directly involved in each conflict (via `send_message` to their existing Round 1 conversations when available, or a fresh rebuttal turn seeded strictly with the disputed excerpts). Do not dump all 12 full reports into every turn.
+Re-engage **only** the 2-3 members directly involved in each conflict (by messaging their existing Round 1 subagent session when your runtime supports persistent subagent threads - for example `send_message` in Antigravity - or launching a fresh rebuttal turn seeded strictly with the disputed excerpts). Do not dump all 12 full reports into every turn.
 
 ```text
 ROUND 2 CROSS-EXAMINATION - DISPUTE #<N>: <Short Title>

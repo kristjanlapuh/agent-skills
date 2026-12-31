@@ -1,6 +1,6 @@
 # agent-skills
 
-A curated monorepo of reusable, local-first AI agent skills built for **Google Antigravity** and compatible tools that support `SKILL.md`.
+A curated monorepo of reusable, local-first AI agent skills following the open [`SKILL.md`](https://agentskills.io/) format - works with **Claude Code**, **OpenAI Codex**, **Cursor**, **Windsurf**, **GitHub Copilot**, **Gemini CLI**, **Google Antigravity**, and other compatible agents.
 
 Every skill lives under `skills/kl-<name>/` and follows two rules:
 
@@ -21,14 +21,32 @@ Every skill lives under `skills/kl-<name>/` and follows two rules:
 
 ## Installing a Skill
 
-1. **Recommended (one-prompt install):** open a skill's `README.md` from the table above and paste its install prompt into your agent.
-2. **Manual install:** clone this repository and copy the desired `skills/kl-<name>/` folder into your global skills directory:
-   - **Windows:** `%USERPROFILE%\.gemini\config\skills\kl-<name>\`
-   - **macOS / Linux:** `~/.gemini/config/skills/kl-<name>/`
+1. **Universal CLI (`npx skills`, Node.js):** install all skills or pick a single one across supported agents:
+   ```bash
+   # Install all skills (interactive client selection)
+   npx skills add kristjanlapuh/agent-skills
 
-```bash
-git clone https://github.com/kristjanlapuh/agent-skills.git
-```
+   # Or install a single skill
+   npx skills add kristjanlapuh/agent-skills --skill kl-seo-geo
+   ```
+2. **One-Prompt Agent Install (zero Node.js required):** open a skill's `README.md` from the table above and paste its install prompt into your agent - the agent installs it into its own native skills directory automatically.
+3. **Manual Install:** clone this repository and copy the desired `skills/kl-<name>/` folder into your agent's skills directory from the table below:
+   ```bash
+   git clone https://github.com/kristjanlapuh/agent-skills.git
+   ```
+
+### Supported Clients & Skills Directories
+
+| AI Agent / Client | Project-Level Path | Global / User-Level Path |
+| :--- | :--- | :--- |
+| **Universal (`agentskills.io` / `npx skills`)** | `.agents/skills/` | `~/.agents/skills/` |
+| **Claude Code** | `.claude/skills/` | `~/.claude/skills/` |
+| **OpenAI Codex** | `.codex/skills/` | `~/.codex/skills/` |
+| **Cursor** | `.cursor/skills/` | `~/.cursor/skills/` |
+| **Windsurf** | `.windsurf/skills/` | `~/.codeium/windsurf/skills/` |
+| **GitHub Copilot (VS Code)** | `.github/skills/` | `~/.copilot/skills/` |
+| **Gemini CLI** | `.gemini/skills/` | `~/.gemini/skills/` |
+| **Google Antigravity** | `.agents/skills/` | `~/.gemini/config/skills/` (Windows: `%USERPROFILE%\.gemini\config\skills\`) |
 
 ## Contributing & Conventions
 

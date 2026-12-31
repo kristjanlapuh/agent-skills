@@ -60,7 +60,7 @@ def get_tier1_targets() -> list[dict[str, str]]:
         {"name": "Puppeteer browsers", "path": str(home / ".cache" / "puppeteer"), "note": "Re-downloadable headless browsers"},
         {"name": "Playwright browsers", "path": str(home / ".cache" / "ms-playwright"), "note": "Re-downloadable headless browsers"},
         {"name": "Cargo registry cache", "path": str(home / ".cargo" / "registry" / "cache"), "note": "Rebuildable Rust crate cache"},
-        {"name": "Antigravity temp (~/.gemini/tmp)", "path": str(home / ".gemini" / "tmp"), "note": "Temporary scratch files"},
+        {"name": "Gemini / Antigravity temp (~/.gemini/tmp)", "path": str(home / ".gemini" / "tmp"), "note": "Temporary scratch files"},
     ]
 
     if IS_WINDOWS:

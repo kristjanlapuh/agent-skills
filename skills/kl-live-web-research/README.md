@@ -1,6 +1,6 @@
 # kl-live-web-research
 
-Replace ephemeral AI web chats with a persistent, verifiable local research workspace for **Google Antigravity** and compatible agents supporting `SKILL.md` and Python 3.10+.
+Replace ephemeral AI web chats with a persistent, verifiable local research workspace for any AI agent supporting the open [`SKILL.md`](https://agentskills.io/) format and Python 3.10+.
 
 Every research question gets its own local folder with dated query logs, deduplicated sources, clean Markdown snapshots of primary pages (`raw/`), a preserved summary (`summary.md` -> `README.md`), and a single master `sessions/INDEX.md`.
 
@@ -19,15 +19,21 @@ Use this skill, its templates, and its scripts strictly at your own risk, withou
 
 ## Quick Install
 
-### One-Prompt Agent Install (Recommended)
+### Universal CLI (`npx skills`)
 
-Open a new chat in Google Antigravity and paste the prompt below. Your agent will fetch the repository, install `kl-live-web-research`, set up a local research workspace, wire the `SessionStart` hook, and verify Python 3.10+.
+```bash
+npx skills add kristjanlapuh/agent-skills --skill kl-live-web-research
+```
+
+### One-Prompt Agent Install (Any `SKILL.md` Agent)
+
+Open a new chat in your AI agent (Claude Code, Codex, Cursor, Windsurf, Copilot, Gemini CLI, Google Antigravity, or any `SKILL.md`-compatible runtime) and paste:
 
 ```text
 Install the kl-live-web-research skill from https://github.com/kristjanlapuh/agent-skills (subdirectory skills/kl-live-web-research) and set up my local research workspace:
 1. Verify that Python 3.10+ is installed (stop and tell me if not).
-2. Clone or download https://github.com/kristjanlapuh/agent-skills into a temporary folder and copy skills/kl-live-web-research/ (SKILL.md, README.md, scripts/, and templates/) into my global skills directory (~/.gemini/config/skills/kl-live-web-research/ on macOS/Linux, or %USERPROFILE%\.gemini\config\skills\kl-live-web-research\ on Windows). Remove the temporary folder afterward.
-3. Ask me where to create my research workspace (or use ./general-search if a folder is already open), create sessions/ inside it, copy templates/GEMINI.md to <workspace>/GEMINI.md, and copy templates/hooks.json to <workspace>/.agents/hooks.json with <SKILLS_DIR> replaced by the real path to my global skills directory.
+2. Clone or download https://github.com/kristjanlapuh/agent-skills into a temporary folder and copy skills/kl-live-web-research/ (SKILL.md, README.md, scripts/, and templates/) into your native skills directory (for example ~/.claude/skills/, ~/.codex/skills/, ~/.cursor/skills/, ~/.agents/skills/, or ~/.gemini/config/skills/ depending on the runtime I am using). Remove the temporary folder afterward.
+3. Ask me where to create my research workspace (or use ./general-search if a folder is already open), create sessions/ inside it, copy templates/AGENTS.md to <workspace>/AGENTS.md (or CLAUDE.md / GEMINI.md if your runtime expects that filename), and optionally copy templates/hooks.json to <workspace>/.agents/hooks.json if your runtime supports SessionStart command hooks (with <SKILLS_DIR> replaced by the real path to my skills directory).
 4. Add a .gitignore (sessions/, __pycache__/, *.pyc, .sessions_index.lock) and run `python "<SKILLS_DIR>/kl-live-web-research/scripts/rebuild_index.py" --sessions-dir "<workspace>/sessions"` to verify the setup.
 5. Confirm all created paths and show me how to start my first research session.
 ```
@@ -35,11 +41,9 @@ Install the kl-live-web-research skill from https://github.com/kristjanlapuh/age
 ### Manual Install
 
 1. Clone `https://github.com/kristjanlapuh/agent-skills`.
-2. Copy `skills/kl-live-web-research/` into your global skills directory:
-   - **Windows:** `%USERPROFILE%\.gemini\config\skills\kl-live-web-research\`
-   - **macOS / Linux:** `~/.gemini/config/skills/kl-live-web-research/`
-3. Copy `templates/GEMINI.md` into your research workspace root (e.g. `general-search/GEMINI.md`).
-4. Optional: copy `templates/hooks.json` into `<workspace>/.agents/hooks.json` and replace `<SKILLS_DIR>` with the real path to your skills directory.
+2. Copy `skills/kl-live-web-research/` into your agent's skills directory (`<SKILLS_DIR>/kl-live-web-research/` - see the [Supported Clients & Skills Directories](../../README.md#supported-clients--skills-directories) table in the root README).
+3. Copy `templates/AGENTS.md` into your research workspace root (for example `general-search/AGENTS.md`, or rename it to `CLAUDE.md` / `GEMINI.md` if your runtime expects that filename).
+4. Optional (for runtimes supporting `SessionStart` command hooks, such as Claude Code or Google Antigravity): copy `templates/hooks.json` into `<workspace>/.agents/hooks.json` and replace `<SKILLS_DIR>` with the real path to your skills directory.
 5. Optional: set `RESEARCH_SESSIONS_DIR` to store sessions outside `<workspace>/sessions`.
 
 ## Directory Layout
@@ -55,7 +59,7 @@ skills/kl-live-web-research/
 │   ├── save_search.py
 │   └── rebuild_index.py
 └── templates/
-    ├── GEMINI.md
+    ├── AGENTS.md
     └── hooks.json
 ```
 

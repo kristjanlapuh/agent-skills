@@ -7,7 +7,10 @@ Load this file during **Phase 1** only.
 - Launch members in **sequential waves of 3** (`A1-A3`, then `B1-B3`, and for `full`: `C1-C3`, then `D1-D3`). Waiting for each wave of 3 keeps execution manageable and easy to monitor.
 - Each member **must run in a fresh, isolated context** with zero access to other members' reports, `.audit/council-*/reports/`, or the coordinator's private hypotheses.
 - **File permissions:** Read-only across the project. Write **only** to the single assigned report path `<council-dir>/reports/<ID>_<slug>.md`.
-- **In Google Antigravity:** Define one dedicated subagent type via `define_subagent` (`EnableWriteTools: true` strictly scoped to writing the assigned report file) and invoke each member with `invoke_subagent` (`Model: "inherit"`, **never** `/boost`).
+- **Runtime mapping:**
+  - **Claude Code:** launch isolated subagents (Task/Agent tool) with write access scoped to the assigned report file and the default/inherited model.
+  - **OpenAI Codex / Cursor / Windsurf:** spawn native isolated subagents with a fresh context and single-file write scope.
+  - **Google Antigravity:** define one dedicated subagent type via `define_subagent` (`EnableWriteTools: true` strictly scoped to the assigned report file) and invoke each member via `invoke_subagent` (`Model: "inherit"`, never `/boost`).
 
 ## 2. Anti-Paranoia Calibration Rubric
 

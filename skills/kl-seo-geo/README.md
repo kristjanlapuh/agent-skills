@@ -1,6 +1,6 @@
 # kl-seo-geo
 
-A framework-agnostic technical SEO, GEO (Generative Engine Optimization), and Agentic UX audit skill for **Google Antigravity** and compatible agents supporting `SKILL.md` (Claude Code, Codex, Cursor, Gemini CLI) with Python `3.10+`.
+A framework-agnostic technical SEO, GEO (Generative Engine Optimization), and Agentic UX audit skill for any AI agent supporting the open [`SKILL.md`](https://agentskills.io/) format and Python `3.10+`.
 
 Grounded in Google's December 2026 generative search guidance, `kl-seo-geo` focuses on crawlability, six common technical blind spots, Schema.org JSON-LD, international `hreflang`, IndexNow CI/CD, regression baselines, and optional direct Google data (PageSpeed Insights v5 and Search Console MCP).
 
@@ -35,14 +35,20 @@ Use this skill, its templates, `scripts/inspect_url.py`, and `scripts/geo_cold_t
 
 ## Quick Install
 
-### One-Prompt Agent Install (Recommended)
+### Universal CLI (`npx skills`)
 
-Open a new chat in Google Antigravity (or another `SKILL.md`-compatible agent) and paste:
+```bash
+npx skills add kristjanlapuh/agent-skills --skill kl-seo-geo
+```
+
+### One-Prompt Agent Install (Any `SKILL.md` Agent)
+
+Open a new chat in your AI agent (Claude Code, Codex, Cursor, Windsurf, Copilot, Gemini CLI, Google Antigravity, or any `SKILL.md`-compatible runtime) and paste:
 
 ```text
 Install the kl-seo-geo skill from https://github.com/kristjanlapuh/agent-skills (subdirectory skills/kl-seo-geo):
 1. Verify that Python 3.10+ is installed (stop and tell me if not).
-2. Clone or download https://github.com/kristjanlapuh/agent-skills into a temporary folder and copy skills/kl-seo-geo/ (SKILL.md, README.md, references/, and scripts/) into my global skills directory (~/.gemini/config/skills/kl-seo-geo/ on macOS/Linux, or %USERPROFILE%\.gemini\config\skills\kl-seo-geo\ on Windows). Remove the temporary folder afterward.
+2. Clone or download https://github.com/kristjanlapuh/agent-skills into a temporary folder and copy skills/kl-seo-geo/ (SKILL.md, README.md, references/, and scripts/) into your native skills directory (for example ~/.claude/skills/, ~/.codex/skills/, ~/.cursor/skills/, ~/.agents/skills/, or ~/.gemini/config/skills/ depending on the runtime I am using). Remove the temporary folder afterward.
 3. Run read-only checks:
    - `python "<SKILLS_DIR>/kl-seo-geo/scripts/inspect_url.py" --help`
    - `python "<SKILLS_DIR>/kl-seo-geo/scripts/geo_cold_test.py" --help`
@@ -53,9 +59,7 @@ Install the kl-seo-geo skill from https://github.com/kristjanlapuh/agent-skills 
 ### Manual Install
 
 1. Clone `https://github.com/kristjanlapuh/agent-skills`.
-2. Copy `skills/kl-seo-geo/` into your global skills directory:
-   - **Windows:** `%USERPROFILE%\.gemini\config\skills\kl-seo-geo\`
-   - **macOS / Linux:** `~/.gemini/config/skills/kl-seo-geo/`
+2. Copy `skills/kl-seo-geo/` into your agent's skills directory (`<SKILLS_DIR>/kl-seo-geo/` - see the [Supported Clients & Skills Directories](../../README.md#supported-clients--skills-directories) table in the root README).
 
 ## Running `scripts/inspect_url.py`
 

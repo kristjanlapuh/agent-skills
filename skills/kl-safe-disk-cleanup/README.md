@@ -1,6 +1,6 @@
 # kl-safe-disk-cleanup
 
-A cross-platform, safety-first disk cleanup skill for **Google Antigravity** and compatible agents supporting `SKILL.md` and Python `3.10+`.
+A cross-platform, safety-first disk cleanup skill for any AI agent supporting the open [`SKILL.md`](https://agentskills.io/) format and Python `3.10+`.
 
 Instead of blind one-click deletion, `kl-safe-disk-cleanup` runs a read-only audit first, separates local bytes from cloud placeholders (OneDrive, iCloud Drive, Dropbox), confirms your protected folders before touching anything, verifies exact `SHA256` duplicates while always keeping a canonical copy, quarantines files with a JSON rollback manifest, and offers resumable hash-verified offloading for large archives.
 
@@ -30,14 +30,20 @@ Use this skill and its scripts strictly at your own risk, without warranty of an
 
 ## Quick Install
 
-### One-Prompt Agent Install (Recommended)
+### Universal CLI (`npx skills`)
 
-Open a new chat in Google Antigravity and paste the prompt below. Your agent will install `kl-safe-disk-cleanup` from this repository and verify Python `3.10+`.
+```bash
+npx skills add kristjanlapuh/agent-skills --skill kl-safe-disk-cleanup
+```
+
+### One-Prompt Agent Install (Any `SKILL.md` Agent)
+
+Open a new chat in your AI agent (Claude Code, Codex, Cursor, Windsurf, Copilot, Gemini CLI, Google Antigravity, or any `SKILL.md`-compatible runtime) and paste:
 
 ```text
 Install the kl-safe-disk-cleanup skill from https://github.com/kristjanlapuh/agent-skills (subdirectory skills/kl-safe-disk-cleanup):
 1. Verify that Python 3.10+ is installed (stop and tell me if not).
-2. Clone or download https://github.com/kristjanlapuh/agent-skills into a temporary folder and copy skills/kl-safe-disk-cleanup/ (SKILL.md, README.md, and scripts/) into my global skills directory (~/.gemini/config/skills/kl-safe-disk-cleanup/ on macOS/Linux, or %USERPROFILE%\.gemini\config\skills\kl-safe-disk-cleanup\ on Windows). Remove the temporary folder afterward.
+2. Clone or download https://github.com/kristjanlapuh/agent-skills into a temporary folder and copy skills/kl-safe-disk-cleanup/ (SKILL.md, README.md, and scripts/) into your native skills directory (for example ~/.claude/skills/, ~/.codex/skills/, ~/.cursor/skills/, ~/.agents/skills/, or ~/.gemini/config/skills/ depending on the runtime I am using). Remove the temporary folder afterward.
 3. Run a read-only check: `python "<SKILLS_DIR>/kl-safe-disk-cleanup/scripts/disk_audit.py" --help` to confirm everything loads cleanly.
 4. Confirm the installed path and show me how to start my first read-only disk audit.
 ```
@@ -45,9 +51,7 @@ Install the kl-safe-disk-cleanup skill from https://github.com/kristjanlapuh/age
 ### Manual Install
 
 1. Clone `https://github.com/kristjanlapuh/agent-skills`.
-2. Copy `skills/kl-safe-disk-cleanup/` into your global skills directory:
-   - **Windows:** `%USERPROFILE%\.gemini\config\skills\kl-safe-disk-cleanup\`
-   - **macOS / Linux:** `~/.gemini/config/skills/kl-safe-disk-cleanup/`
+2. Copy `skills/kl-safe-disk-cleanup/` into your agent's skills directory (`<SKILLS_DIR>/kl-safe-disk-cleanup/` - see the [Supported Clients & Skills Directories](../../README.md#supported-clients--skills-directories) table in the root README).
 3. Ask your agent to run a read-only disk audit on your home directory before deciding on any cleanup phase.
 
 ## Directory Layout

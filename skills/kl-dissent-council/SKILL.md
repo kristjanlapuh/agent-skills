@@ -19,9 +19,9 @@ Provided strictly as-is under the MIT license, without warranty of any kind (see
 
 ## Requirements (Hard Gate)
 
-- **Isolated subagents required:** This skill requires an agent runtime that can launch isolated subagents with separate conversation contexts (for example: Google Antigravity, Claude Code, OpenAI Codex, or Cursor/Windsurf subagents).
+- **Isolated subagents required:** This skill requires an agent runtime that can launch isolated subagents with separate conversation contexts (for example: Claude Code, OpenAI Codex, Cursor, Windsurf, Google Antigravity, or other runtimes with isolated subagents).
 - **No single-context roleplay:** Never simulate 6 or 12 council members inside one conversation window - shared context destroys blind independence and produces false consensus. If the runtime lacks isolated subagents, **stop immediately** and emit standalone prompt files in `manual_prompts/` so the user can run separate fresh sessions manually.
-- **No `/boost` or shared history in Round 1:** Always launch Round 1 members fresh, with zero visibility into each other's outputs.
+- **No shared history or auto-escalated planning modes in Round 1:** Always launch Round 1 members fresh, with zero visibility into each other's outputs.
 - **Python `3.10+`:** Helper scripts in `scripts/` use only the Python standard library.
 
 ## Read-Only Project Boundary
@@ -72,7 +72,7 @@ Load reference files only when the corresponding phase runs:
 ### Step 2 - Phase 1: Round 1 (Blind Parallel Waves of 3)
 
 1. Read **`references/round1-member-protocol.md`**.
-2. Define a dedicated subagent type constrained to read project inputs and write **only** its assigned `reports/<ID>_<slug>.md` (in Antigravity: `define_subagent` with `EnableWriteTools: true`, then `invoke_subagent` with `Model: "inherit"` - never `/boost`).
+2. Spawn isolated subagents constrained to read project inputs and write **only** their assigned `reports/<ID>_<slug>.md`, keeping the default/inherited model without auto-escalating (see `references/round1-member-protocol.md` for runtime-specific mappings).
 3. Run waves of 3 sequentially (`A1-A3`, `B1-B3`, and for `full`: `C1-C3`, `D1-D3`).
 4. Enforce **strict blindness** (never pass other members' findings or report paths) and **mandatory live web verification** for statutes, tax/labor rules, regulations, licenses, and current vendor policies/pricing. Any fact that cannot be verified live or depends on private accounts/databases must be tagged `[UNVERIFIED]`.
 

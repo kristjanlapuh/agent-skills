@@ -1,6 +1,6 @@
 # kl-red-blue-audit
 
-A tech-agnostic, **strictly read-only** adversarial security and reliability audit skill for **Google Antigravity** and compatible agent runtimes that support **isolated subagents** and `SKILL.md` (with Python `3.10+`).
+A tech-agnostic, **strictly read-only** adversarial security and reliability audit skill for any AI agent runtime supporting **isolated subagents** and the open [`SKILL.md`](https://agentskills.io/) format (with Python `3.10+`).
 
 `kl-red-blue-audit` inspects executable projects (backend APIs, full-stack web apps, BaaS rules, AI agents/RAG/MCP servers, CLIs, SDKs, Docker, CI/CD, and IaC), proves real bugs with executable PoCs and optional live loopback testing, and hands a structured remediation list to your main coding agent - without ever editing production code itself.
 
@@ -16,7 +16,7 @@ Use this skill, its templates, and its scripts strictly at your own risk, withou
 
 ## Requirements
 
-- **Isolated subagents (mandatory):** Google Antigravity, Claude Code, OpenAI Codex, or Cursor/Windsurf subagents. Single-context Red+Blue roleplay inside one chat window is explicitly unsupported because shared history causes anchoring bias and weakens detection. If your runtime lacks isolated subagents, the skill stops and emits standalone prompts in `.audit/manual_prompts/`.
+- **Isolated subagents (mandatory):** Claude Code, OpenAI Codex, Cursor, Windsurf, Google Antigravity, or other runtimes with isolated subagents. Single-context Red+Blue roleplay inside one chat window is explicitly unsupported because shared history causes anchoring bias and weakens detection. If your runtime lacks isolated subagents, the skill stops and emits standalone prompts in `.audit/manual_prompts/`.
 - **Python `3.10+`:** helper scripts use only the Python standard library (zero external packages).
 
 ## Key Features
@@ -46,14 +46,20 @@ Built-in attack-surface checklists in `references/scope-and-surfaces.md` (loaded
 
 ## Quick Install
 
-### One-Prompt Agent Install (Recommended)
+### Universal CLI (`npx skills`)
 
-Open a new chat in Google Antigravity (or another `SKILL.md`-compatible runtime with subagents) and paste:
+```bash
+npx skills add kristjanlapuh/agent-skills --skill kl-red-blue-audit
+```
+
+### One-Prompt Agent Install (Any `SKILL.md` Agent with Isolated Subagents)
+
+Open a new chat in your AI agent (Claude Code, Codex, Cursor, Windsurf, Copilot, Gemini CLI, Google Antigravity, or any `SKILL.md`-compatible runtime with isolated subagents) and paste:
 
 ```text
 Install the kl-red-blue-audit skill from https://github.com/kristjanlapuh/agent-skills (subdirectory skills/kl-red-blue-audit):
 1. Verify that Python 3.10+ is installed (stop and tell me if not).
-2. Clone or download https://github.com/kristjanlapuh/agent-skills into a temporary folder and copy skills/kl-red-blue-audit/ (SKILL.md, README.md, references/, and scripts/) into my global skills directory (~/.gemini/config/skills/kl-red-blue-audit/ on macOS/Linux, or %USERPROFILE%\.gemini\config\skills\kl-red-blue-audit\ on Windows). Remove the temporary folder afterward.
+2. Clone or download https://github.com/kristjanlapuh/agent-skills into a temporary folder and copy skills/kl-red-blue-audit/ (SKILL.md, README.md, references/, and scripts/) into your native skills directory (for example ~/.claude/skills/, ~/.codex/skills/, ~/.cursor/skills/, ~/.agents/skills/, or ~/.gemini/config/skills/ depending on the runtime I am using). Remove the temporary folder afterward.
 3. Run read-only checks:
    - python "<SKILLS_DIR>/kl-red-blue-audit/scripts/init_audit.py" --help
    - python "<SKILLS_DIR>/kl-red-blue-audit/scripts/scan_canaries.py" --help
@@ -64,9 +70,7 @@ Install the kl-red-blue-audit skill from https://github.com/kristjanlapuh/agent-
 ### Manual Install
 
 1. Clone `https://github.com/kristjanlapuh/agent-skills`.
-2. Copy `skills/kl-red-blue-audit/` into your global skills directory:
-   - **Windows:** `%USERPROFILE%\.gemini\config\skills\kl-red-blue-audit\`
-   - **macOS / Linux:** `~/.gemini/config/skills/kl-red-blue-audit/`
+2. Copy `skills/kl-red-blue-audit/` into your agent's skills directory (`<SKILLS_DIR>/kl-red-blue-audit/` - see the [Supported Clients & Skills Directories](../../README.md#supported-clients--skills-directories) table in the root README).
 
 ## Running Helper Scripts
 

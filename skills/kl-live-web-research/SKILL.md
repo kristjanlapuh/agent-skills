@@ -25,7 +25,7 @@ All research workflows, templates, and helper scripts in this skill are provided
    python "<skill-dir>/scripts/save_search.py" --conversation-id "<id>" --title "Concise topic title" --rename-slug
    ```
 3. **Search live and capture primary sources:**
-   - Run focused web searches (`search_web`) for comparisons, versions, specs, or current facts.
+   - Run focused web searches with your agent's web search tool for comparisons, versions, specs, or current facts.
    - Fetch full public primary pages into `raw/` as clean Markdown:
      ```bash
      python "<skill-dir>/scripts/fetch_page.py" "https://example.com/article" --conversation-id "<id>"
@@ -37,7 +37,7 @@ All research workflows, templates, and helper scripts in this skill are provided
    python "<skill-dir>/scripts/save_search.py" \
      --conversation-id "<id>" \
      --query "search query" \
-     --tool search_web \
+     --tool web_search \
      --source "Source title|https://example.com/article|Brief note|raw/file.md" \
      --findings-file "<path-to-findings.md>"
    ```

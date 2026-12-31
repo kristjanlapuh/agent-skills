@@ -71,7 +71,7 @@ def main() -> None:
     parser.add_argument("--rename-slug", action="store_true", help="Rename folder slug to match --title.")
     parser.add_argument("--model", default=None, help="Model name metadata.")
     parser.add_argument("--query", default=None, help="Search query executed.")
-    parser.add_argument("--tool", default="search_web", help="Tool used for the query.")
+    parser.add_argument("--tool", default="web_search", help="Tool used for the query.")
     parser.add_argument("--source", action="append", default=[], help="Source spec: Title|URL|Note|raw/file.md")
     parser.add_argument("--sources-file", default=None, help="JSON list or pipe-delimited text file ('-' for stdin).")
     parser.add_argument("--findings", default=None, help="Inline findings text.")
@@ -97,7 +97,7 @@ def main() -> None:
     rename_flag = args.rename_slug or bool(payload.get("renameSlug"))
     model = args.model or payload.get("model")
     query = args.query if args.query is not None else payload.get("query")
-    tool = args.tool if args.tool != "search_web" else (payload.get("tool") or "search_web")
+    tool = args.tool if args.tool != "web_search" else (payload.get("tool") or "web_search")
 
     findings = load_text_arg(args.findings, args.findings_file)
     if findings is None and "findings" in payload:

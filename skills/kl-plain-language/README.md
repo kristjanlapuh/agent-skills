@@ -1,6 +1,6 @@
 # kl-plain-language
 
-An opt-in skill for **Google Antigravity** and compatible agents supporting `SKILL.md` that applies the **ISO 24495-1:2023** plain-language standard on demand.
+An opt-in skill for any AI agent supporting the open [`SKILL.md`](https://agentskills.io/) format that applies the **ISO 24495-1:2023** plain-language standard on demand.
 
 Instead of bloating your global rules with 200 lines of "be concise, do not fluff" instructions (or ruining creative and long-form writing), invoke `/kl-plain-language` only when you want crisp, structured, action-first answers.
 
@@ -19,13 +19,19 @@ Use this skill strictly at your own risk, without warranty of any kind. Always v
 
 ## Quick Install
 
-### One-Prompt Agent Install (Recommended)
+### Universal CLI (`npx skills`)
 
-Open a new chat in Google Antigravity and paste the prompt below. Your agent will fetch the repository and install `kl-plain-language` into your global skills directory.
+```bash
+npx skills add kristjanlapuh/agent-skills --skill kl-plain-language
+```
+
+### One-Prompt Agent Install (Any `SKILL.md` Agent)
+
+Open a new chat in your AI agent (Claude Code, Codex, Cursor, Windsurf, Copilot, Gemini CLI, Google Antigravity, or any `SKILL.md`-compatible runtime) and paste:
 
 ```text
 Install the kl-plain-language skill from https://github.com/kristjanlapuh/agent-skills (subdirectory skills/kl-plain-language):
-1. Clone or download https://github.com/kristjanlapuh/agent-skills into a temporary folder and copy skills/kl-plain-language/ (SKILL.md and README.md) into my global skills directory (~/.gemini/config/skills/kl-plain-language/ on macOS/Linux, or %USERPROFILE%\.gemini\config\skills\kl-plain-language\ on Windows).
+1. Clone or download https://github.com/kristjanlapuh/agent-skills into a temporary folder and copy skills/kl-plain-language/ (SKILL.md and README.md) into your native skills directory (for example ~/.claude/skills/, ~/.codex/skills/, ~/.cursor/skills/, ~/.agents/skills/, or ~/.gemini/config/skills/ depending on the runtime I am using).
 2. Remove the temporary folder afterward.
 3. Confirm the installed path and show me how to call /kl-plain-language for one reply or a whole session.
 ```
@@ -33,9 +39,7 @@ Install the kl-plain-language skill from https://github.com/kristjanlapuh/agent-
 ### Manual Install
 
 1. Clone `https://github.com/kristjanlapuh/agent-skills`.
-2. Copy `skills/kl-plain-language/` into your global skills directory:
-   - **Windows:** `%USERPROFILE%\.gemini\config\skills\kl-plain-language\`
-   - **macOS / Linux:** `~/.gemini/config/skills/kl-plain-language/`
+2. Copy `skills/kl-plain-language/` into your agent's skills directory (`<SKILLS_DIR>/kl-plain-language/` - see the [Supported Clients & Skills Directories](../../README.md#supported-clients--skills-directories) table in the root README).
 
 ## Usage Examples
 

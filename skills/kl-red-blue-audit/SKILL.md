@@ -19,8 +19,8 @@ Provided strictly as-is under the MIT license, without warranty of any kind (see
 
 ## Requirements (Hard Gate)
 
-- **Isolated subagents required:** Google Antigravity, Claude Code, OpenAI Codex, or Cursor/Windsurf subagents. Single-context Red+Blue roleplay inside one chat window is explicitly forbidden because shared history destroys independence and creates anchoring bias. If your runtime lacks isolated subagents, **stop immediately** and emit standalone prompt files in `.audit/manual_prompts/` for separate manual sessions.
-- **No `/boost` or shared context** between contextual Red, Blind Red, and Cold Reviewer.
+- **Isolated subagents required:** Claude Code, OpenAI Codex, Cursor, Windsurf, Google Antigravity, or other runtimes with isolated subagents. Single-context Red+Blue roleplay inside one chat window is explicitly forbidden because shared history destroys independence and creates anchoring bias. If your runtime lacks isolated subagents, **stop immediately** and emit standalone prompt files in `.audit/manual_prompts/` for separate manual sessions.
+- **No shared context or auto-escalated multi-agent planning modes** between contextual Red, Blind Red, and Cold Reviewer.
 - **Python `3.10+`:** Helper scripts in `scripts/` use only the Python standard library.
 
 ## Read-Only Project Boundary
